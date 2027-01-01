@@ -9,7 +9,7 @@
 <meta name="description" content="Site de référence indépendant sur l'expertise comptable, le commissariat aux comptes et le cursus DEC. Normes PCG/IFRS/NEP, missions normées, outils, institutions et formations. Par un expert-comptable diplômé.">
 <meta name="keywords" content="expert-comptable, commissaire aux comptes, DEC, DCG, DSCG, NEP, IFRS, PCG, ANC, OEC, CNCC, H2A, CSRD, stage DEC, épreuves DEC, mémoire DEC, facture électronique, NP 2300, NP 2400">
 <meta name="author" content="Expert-Comptable Diplômé">
-<meta name="version" content="v68.1">
+<meta name="version" content="v69">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://zesty-puffpuff-2a26f1.netlify.app/">
 <meta property="og:type" content="website">
@@ -159,6 +159,8 @@ body.uni-dec .toc-list li a.toc-active{color:#7c5cbf;border-left-color:#9c7bd4;}
 .qdn-item-title{font-size:12.5px;color:rgba(255,255,255,.8);line-height:1.45;font-weight:500;}
 .qdn-item-date{font-size:10px;color:rgba(255,255,255,.3);margin-top:.3rem;}
 @media(max-width:600px){.quoi-de-neuf{padding:1.2rem 1rem;}.qdn-grid{grid-template-columns:1fr;}}
+/* v69 : grilles en ligne qui debordaient sur mobile */
+@media(max-width:600px){#dec-countdown{grid-template-columns:repeat(2,1fr)!important;}#calendrier-sessions div[style*="repeat(3,1fr)"],#social-body div[style*="1fr 1fr"],#fiscal-body div[style*="1fr 1fr"]{grid-template-columns:1fr!important;}}
 
 /* ══ TABLES MOBILES ══ */
 .md-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -0.5rem;}
@@ -1702,7 +1704,7 @@ body.uni-dec [role="group"][tabindex]:focus-visible{outline-color:#9c7ae0}</styl
       <a href="javascript:void(0)" onclick="navGo('ec','ressources')">Guides &amp; chiffres</a>
       <ul class="nav-dropdown-menu">
         <li class="nav-dd-group">📊 Barèmes &amp; références</li>
-        <li><a href="javascript:void(0)" onclick="showChiffresUtiles()">🔢 Chiffres utiles 2026</a></li>
+        <li><a href="javascript:void(0)" onclick="showChiffresUtiles()">🔢 Chiffres utiles 2027</a></li>
         <li><a href="javascript:void(0)" onclick="navGo('ec','ressources');setTimeout(showCalculateur,120)">⚖️ Calculateur de seuils</a></li>
         <li><a href="javascript:void(0)" onclick="navGo('ec','ressources');setTimeout(showVeille,120)">📅 Timeline réglementaire</a></li>
         <li class="nav-dd-group">📘 Guides pratiques</li>
@@ -1733,7 +1735,7 @@ body.uni-dec [role="group"][tabindex]:focus-visible{outline-color:#9c7ae0}</styl
       <a href="javascript:void(0)" onclick="navGo('cac','ressources')">Guides &amp; chiffres</a>
       <ul class="nav-dropdown-menu">
         <li class="nav-dd-group">📊 Barèmes &amp; références</li>
-        <li><a href="javascript:void(0)" onclick="showChiffresUtiles()">🔢 Chiffres utiles 2026</a></li>
+        <li><a href="javascript:void(0)" onclick="showChiffresUtiles()">🔢 Chiffres utiles 2027</a></li>
         <li><a href="javascript:void(0)" onclick="navGo('cac','ressources');setTimeout(showCalculateur,120)">⚖️ Calculateur de seuils</a></li>
         <li><a href="javascript:void(0)" onclick="navGo('cac','ressources');setTimeout(showVeille,120)">📅 Timeline réglementaire</a></li>
         <li class="nav-dd-group">📘 Guides pratiques</li>
@@ -1799,7 +1801,7 @@ body.uni-dec [role="group"][tabindex]:focus-visible{outline-color:#9c7ae0}</styl
   <div class="landing-quick">
     <span class="lq-label">Accès rapides</span>
     <div class="lq-grid">
-      <button type="button" class="lq-tile" onclick="showChiffresUtiles()"><span class="lq-ico">🔢</span><span class="lq-txt"><strong>Chiffres 2026</strong><small>SMIC, PASS, barème km, IR</small></span></button>
+      <button type="button" class="lq-tile" onclick="showChiffresUtiles()"><span class="lq-ico">🔢</span><span class="lq-txt"><strong>Chiffres 2027</strong><small>SMIC, PASS, barème km, IR</small></span></button>
       <button type="button" class="lq-tile" onclick="switchUni('ec');setTimeout(showCalculateur,60)"><span class="lq-ico">⚖️</span><span class="lq-txt"><strong>Seuils &amp; calculateur</strong><small>CAC, micro-entité, EIP</small></span></button>
       <button type="button" class="lq-tile" onclick="showFiscal()"><span class="lq-ico">📊</span><span class="lq-txt"><strong>Fiscalité &amp; TVA</strong><small>IS, IR, TVA, CVAE</small></span></button>
       <button type="button" class="lq-tile" onclick="showSocial()"><span class="lq-ico">👥</span><span class="lq-txt"><strong>Social &amp; Paie</strong><small>Cotisations, DSN, contrats</small></span></button>
@@ -1899,8 +1901,8 @@ body.uni-dec [role="group"][tabindex]:focus-visible{outline-color:#9c7ae0}</styl
         <div class="about-update">
           <span class="about-update-icon">✍️</span>
           <div class="about-update-text">
-            <strong>Dernière mise à jour — juillet 2026</strong>
-            <span>Audit complet des chiffres 2026 (barème IR, seuils micro, cotisations, CVAE, CSRD) et refonte de la navigation : liens profonds partageables, recherche mise en avant, accès rapides et menus regroupés.</span>
+            <strong>Dernière mise à jour — 31 décembre 2026</strong>
+            <span>Passage à 2027 : SMIC, PASS, barème IR, intérêt légal, indices de loyers, fin du régime simplifié de TVA et calendrier du DEC 2027. Corrections : seuils CAC des SA, calendrier CSRD, contribution sur les ruptures conventionnelles.</span>
           </div>
         </div>
 
@@ -1956,7 +1958,7 @@ body.uni-dec [role="group"][tabindex]:focus-visible{outline-color:#9c7ae0}</styl
   <div class="quoi-de-neuf" id="quoi-de-neuf">
     <div class="qdn-header">
       <span class="qdn-title"><span class="qdn-dot"></span>Quoi de neuf ?</span>
-      <span style="font-size:11px;color:rgba(255,255,255,.3);letter-spacing:.05em">Dernières mises à jour — Septembre 2026</span>
+      <span style="font-size:11px;color:rgba(255,255,255,.3);letter-spacing:.05em">Dernières mises à jour — Décembre 2026</span>
     </div>
     <div class="qdn-grid" id="qdn-grid"></div>
   </div>
@@ -2007,7 +2009,7 @@ body.uni-dec [role="group"][tabindex]:focus-visible{outline-color:#9c7ae0}</styl
       <div class="detail-inner-wrap">
         <button class="back-btn" style="color:var(--gold-light)" onclick="navGo('ec','ressources')">← Retour aux ressources</button>
         <span class="detail-label" style="color:rgba(201,168,76,.7)">Expert-Comptable — Ressources pratiques</span>
-        <h1 class="detail-title">Chiffres utiles 2026</h1>
+        <h1 class="detail-title">Chiffres utiles 2027</h1>
         <p class="detail-intro">Barèmes kilométriques, PMSS/PASS, taux d'intérêt légal, indices ILC/IRL/ICC, seuils CAC et plafonds sociaux — tous les chiffres de référence à portée de main.</p>
         <div class="detail-icon-bg">🔢</div>
       </div>
@@ -2071,8 +2073,8 @@ body.uni-dec [role="group"][tabindex]:focus-visible{outline-color:#9c7ae0}</styl
       <div class="detail-inner-wrap">
         <button class="back-btn" style="color:#90caf9" onclick="navGo('ec','ressources')">← Retour aux ressources</button>
         <span class="detail-label" style="color:rgba(144,202,249,.7)">Expert-Comptable — Ressources pratiques</span>
-        <h1 class="detail-title">Droit social & Paie — Guide pratique 2026</h1>
-        <p class="detail-intro">SMIC 2026, cotisations sociales, bulletin de paie, DSN, contrats de travail et modes de rupture — le droit social en cabinet, mis à jour avec les barèmes URSSAF 2026.</p>
+        <h1 class="detail-title">Droit social & Paie — Guide pratique 2027</h1>
+        <p class="detail-intro">SMIC 2027, cotisations sociales, bulletin de paie, DSN, contrats de travail et modes de rupture — le droit social en cabinet, mis à jour au 1er janvier 2027.</p>
         <div class="detail-icon-bg">👥</div>
       </div>
     </div>
@@ -2087,8 +2089,8 @@ body.uni-dec [role="group"][tabindex]:focus-visible{outline-color:#9c7ae0}</styl
       <div class="detail-inner-wrap">
         <button class="back-btn" style="color:#ffcc80" onclick="navGo('ec','ressources')">← Retour aux ressources</button>
         <span class="detail-label" style="color:rgba(255,204,128,.7)">Expert-Comptable — Ressources pratiques</span>
-        <h1 class="detail-title">Fiscalité & TVA — Guide pratique 2026</h1>
-        <p class="detail-intro">TVA, IS, IR, liasse fiscale, CVAE et crédits d'impôt — l'essentiel du droit fiscal des entreprises. Mis à jour Loi de finances 2025.</p>
+        <h1 class="detail-title">Fiscalité & TVA — Guide pratique 2027</h1>
+        <p class="detail-intro">TVA, IS, IR, liasse fiscale, CVAE et crédits d'impôt — l'essentiel du droit fiscal des entreprises. Mis à jour avec la loi de finances pour 2027.</p>
         <div class="detail-icon-bg">📊</div>
       </div>
     </div>
@@ -2229,7 +2231,7 @@ body.uni-dec [role="group"][tabindex]:focus-visible{outline-color:#9c7ae0}</styl
               <span class="sl-icon">⚖️</span>Comparatif PCG vs IFRS<span class="sl-badge sl-new">Nouveau</span>
             </button>
             <button class="uni-som-link sl-new" onclick="showChiffresUtiles()">
-              <span class="sl-icon">🔢</span>Chiffres utiles 2026<span class="sl-badge sl-new">Nouveau</span>
+              <span class="sl-icon">🔢</span>Chiffres utiles 2027<span class="sl-badge sl-new">Nouveau</span>
             </button>
             <button class="uni-som-link sl-new" onclick="showCalculateur()">
               <span class="sl-icon">⚖️</span>Calculateur de seuils légaux<span class="sl-badge sl-new">Nouveau</span>
@@ -2367,7 +2369,19 @@ body.uni-dec [role="group"][tabindex]:focus-visible{outline-color:#9c7ae0}</styl
           <div class="uni-som-group-title">📰 Actualités EC</div>
           <div class="uni-som-links">
             <button class="uni-som-link" onclick="navGo('ec','actu')">
-              <span class="sl-icon">📰</span>Toutes les actualités<span class="sl-badge">Sept. 2026</span>
+              <span class="sl-icon">📰</span>Toutes les actualités<span class="sl-badge">Déc. 2026</span>
+            </button>
+            <button class="uni-som-link" onclick="showActu('actu-ec-10')">
+              <span class="sl-icon">🟢</span>Loi de finances 2027<span class="sl-badge">Déc. 2026</span>
+            </button>
+            <button class="uni-som-link" onclick="showActu('actu-ec-11')">
+              <span class="sl-icon">🟢</span>Fin du régime simplifié de TVA<span class="sl-badge">Déc. 2026</span>
+            </button>
+            <button class="uni-som-link" onclick="showActu('actu-ec-12')">
+              <span class="sl-icon">🟢</span>Paie 2027 — SMIC et PASS<span class="sl-badge">Déc. 2026</span>
+            </button>
+            <button class="uni-som-link" onclick="showActu('actu-ec-13')">
+              <span class="sl-icon">🟢</span>Intérêt légal S1 2027 et indices T3<span class="sl-badge">Déc. 2026</span>
             </button>
             <button class="uni-som-link" onclick="showActu('actu-ec-7')">
               <span class="sl-icon">🟢</span>Facture électronique — réforme en vigueur<span class="sl-badge">Sept. 2026</span>
@@ -2829,7 +2843,7 @@ body.uni-dec [role="group"][tabindex]:focus-visible{outline-color:#9c7ae0}</styl
       <p class="section-intro">Les dernières actualités de la profession d'expert-comptable, classées du plus récent au plus ancien.</p>
       <div class="actu-update-banner">
         <span class="dot"></span>
-        <span>Dernière mise à jour : <strong>Septembre 2026</strong> — Sources : OEC, Compta-Online, SIC Mag, ANC, DGFiP, INSEE, Légifrance</span>
+        <span>Dernière mise à jour : <strong>Décembre 2026</strong> — Sources : OEC, Compta-Online, SIC Mag, ANC, DGFiP, INSEE, Légifrance</span>
         <span style="margin-left:auto;font-size:11px;color:var(--muted)">Mise à jour recommandée tous les trimestres</span>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:1.5rem">
@@ -2837,6 +2851,42 @@ body.uni-dec [role="group"][tabindex]:focus-visible{outline-color:#9c7ae0}</styl
         <button onclick="showVeille()" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#006064;font-weight:600;border:1px solid #006064;border-radius:20px;padding:5px 14px;background:var(--white);cursor:pointer;font-family:'Source Serif 4',serif">📅 Timeline réglementaire</button>
       </div>
       <div class="actu-grid reveal-stagger">
+        <div class="actu-card" onclick="showActu('actu-ec-10')" style="cursor:pointer">
+          <div class="actu-stripe" style="background:linear-gradient(90deg,var(--navy-light),var(--gold))"></div>
+          <div class="actu-body">
+            <div class="actu-meta"><span class="actu-cat" style="background:rgba(0,0,0,.05);color:var(--navy-light)">Fiscalité</span><span class="actu-date">Déc. 2026</span></div><span class="actu-freshness fresh-new">🟢 Récent</span>
+            <h3>Loi de finances pour 2027 : barème de l'IR revalorisé de 2,2 %, indemnités de rupture plafonnées</h3>
+            <p>Loi publiée au JO du 31 décembre 2026 : nouvelles tranches d'IR, plafonnement de l'exonération des indemnités de rupture à 1 PASS, LMNP et reprises d'entreprises.</p>
+            <span class="mission-read-more" style="color:var(--navy-light)">Lire l'article →</span>
+          </div>
+        </div>
+        <div class="actu-card" onclick="showActu('actu-ec-11')" style="cursor:pointer">
+          <div class="actu-stripe" style="background:linear-gradient(90deg,var(--navy-light),var(--gold))"></div>
+          <div class="actu-body">
+            <div class="actu-meta"><span class="actu-cat" style="background:rgba(0,0,0,.05);color:var(--navy-light)">TVA</span><span class="actu-date">Déc. 2026</span></div><span class="actu-freshness fresh-new">🟢 Récent</span>
+            <h3>TVA : le régime simplifié et la CA12 disparaissent au 1er janvier 2027</h3>
+            <p>La CA12 et ses deux acomptes laissent place à la CA3, trimestrielle jusqu'à 1 M€ de CA HT et mensuelle au-delà.</p>
+            <span class="mission-read-more" style="color:var(--navy-light)">Lire l'article →</span>
+          </div>
+        </div>
+        <div class="actu-card" onclick="showActu('actu-ec-12')" style="cursor:pointer">
+          <div class="actu-stripe" style="background:linear-gradient(90deg,var(--navy-light),var(--gold))"></div>
+          <div class="actu-body">
+            <div class="actu-meta"><span class="actu-cat" style="background:rgba(0,0,0,.05);color:var(--navy-light)">Social</span><span class="actu-date">Déc. 2026</span></div><span class="actu-freshness fresh-new">🟢 Récent</span>
+            <h3>Paie 2027 : SMIC à 12,51 €, plafond de la Sécurité sociale à 48 900 €</h3>
+            <p>Pas de hausse du SMIC au 1er janvier 2027 (déjà relevé au 1er décembre) ; PMSS à 4 075 € et PASS à 48 900 €.</p>
+            <span class="mission-read-more" style="color:var(--navy-light)">Lire l'article →</span>
+          </div>
+        </div>
+        <div class="actu-card" onclick="showActu('actu-ec-13')" style="cursor:pointer">
+          <div class="actu-stripe" style="background:linear-gradient(90deg,var(--navy-light),var(--gold))"></div>
+          <div class="actu-body">
+            <div class="actu-meta"><span class="actu-cat" style="background:rgba(0,0,0,.05);color:var(--navy-light)">Taux &amp; barèmes</span><span class="actu-date">Déc. 2026</span></div><span class="actu-freshness fresh-new">🟢 Récent</span>
+            <h3>Intérêt légal du 1er semestre 2027 (3,33 % / 7,57 %) et indices de loyers du T3 2026</h3>
+            <p>Hausse du taux légal à 3,33 % (pros) et 7,57 % (particuliers). IRL à 148,06, ILC à 138,50, ICC à 2 113.</p>
+            <span class="mission-read-more" style="color:var(--navy-light)">Lire l'article →</span>
+          </div>
+        </div>
         <div class="actu-card" onclick="showActu('actu-ec-7')" style="cursor:pointer">
           <div class="actu-stripe" style="background:linear-gradient(90deg,var(--navy-light),var(--gold))"></div>
           <div class="actu-body">
@@ -3288,7 +3338,10 @@ body.uni-dec [role="group"][tabindex]:focus-visible{outline-color:#9c7ae0}</styl
           <div class="uni-som-group-title">📰 Actualités CAC</div>
           <div class="uni-som-links">
             <button class="uni-som-link" onclick="navGo('cac','actu')">
-              <span class="sl-icon">📰</span>Toutes les actualités<span class="sl-badge">Sept. 2026</span>
+              <span class="sl-icon">📰</span>Toutes les actualités<span class="sl-badge">Déc. 2026</span>
+            </button>
+            <button class="uni-som-link" onclick="showActu('actu-cac-13')">
+              <span class="sl-icon">🟢</span>ISA-FR — état d'avancement<span class="sl-badge">Déc. 2026</span>
             </button>
             <button class="uni-som-link" onclick="showActu('actu-cac-11')">
               <span class="sl-icon">🟢</span>Secret professionnel — accès de l'IGAS<span class="sl-badge">Sept. 2026</span>
@@ -3522,7 +3575,7 @@ body.uni-dec [role="group"][tabindex]:focus-visible{outline-color:#9c7ae0}</styl
       <p class="section-intro">Les dernières actualités du commissariat aux comptes, classées du plus récent au plus ancien.</p>
       <div class="actu-update-banner" style="border-color:rgba(61,138,98,.25);background:rgba(61,138,98,.06)">
         <span class="dot"></span>
-        <span>Dernière mise à jour : <strong>Septembre 2026</strong> — Sources : CNCC, H2A, EFRAG, CRCC de Paris, Legifrance, Compta-Online</span>
+        <span>Dernière mise à jour : <strong>Décembre 2026</strong> — Sources : CNCC, H2A, EFRAG, CRCC de Paris, Legifrance, Compta-Online</span>
         <span style="margin-left:auto;font-size:11px;color:var(--muted)">Mise à jour recommandée tous les trimestres</span>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:1.5rem">
@@ -3530,6 +3583,15 @@ body.uni-dec [role="group"][tabindex]:focus-visible{outline-color:#9c7ae0}</styl
         <button onclick="showVeille()" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#006064;font-weight:600;border:1px solid #006064;border-radius:20px;padding:5px 14px;background:var(--white);cursor:pointer;font-family:'Source Serif 4',serif">📅 Timeline réglementaire</button>
       </div>
       <div class="actu-grid reveal-stagger">
+        <div class="actu-card" onclick="showActu('actu-cac-13')" style="cursor:pointer">
+          <div class="actu-stripe" style="background:linear-gradient(90deg,var(--bordeaux),var(--gold))"></div>
+          <div class="actu-body">
+            <div class="actu-meta"><span class="actu-cat" style="background:rgba(0,0,0,.05);color:var(--bordeaux)">Normes</span><span class="actu-date">Déc. 2026</span></div><span class="actu-freshness fresh-new">🟢 Récent</span>
+            <h3>Passage aux ISA-FR : une dizaine de normes réécrites, aucune date d'application</h3>
+            <p>Tant qu'aucune ISA-FR n'est homologuée, les NEP restent applicables. Rien de définitif n'est attendu avant 2029-2030.</p>
+            <span class="mission-read-more" style="color:var(--bordeaux)">Lire l'article →</span>
+          </div>
+        </div>
         <div class="actu-card" onclick="showActu('actu-cac-11')" style="cursor:pointer">
           <div class="actu-stripe" style="background:linear-gradient(90deg,var(--bordeaux),var(--gold))"></div>
           <div class="actu-body">
@@ -3951,7 +4013,10 @@ body.uni-dec [role="group"][tabindex]:focus-visible{outline-color:#9c7ae0}</styl
           <div class="dec-som-group-title">📰 Actualités & veille</div>
           <div class="dec-som-links">
             <button class="dec-som-link" onclick="navGo('dec','actu')">
-              <span class="som-icon">📰</span>Actualités DEC & formations<span class="som-badge">Sept. 2026</span>
+              <span class="som-icon">📰</span>Actualités DEC & formations<span class="som-badge">Déc. 2026</span>
+            </button>
+            <button class="dec-som-link" onclick="showActu('actu-dec-9')">
+              <span class="som-icon">🟢</span>Calendrier 2027 — DEC, DCG, DSCG<span class="som-badge">Déc. 2026</span>
             </button>
             <button class="dec-som-link" onclick="showActu('actu-dec-8')">
               <span class="som-icon">🟢</span>DEC — session de novembre 2026 : dates officielles<span class="som-badge">Sept. 2026</span>
@@ -4308,10 +4373,19 @@ body.uni-dec [role="group"][tabindex]:focus-visible{outline-color:#9c7ae0}</styl
       <p class="section-intro">Les dernières évolutions sur les formations comptables, classées du plus récent au plus ancien.</p>
       <div class="actu-update-banner" style="border-color:rgba(124,77,255,.25);background:rgba(124,77,255,.06)">
         <span class="dot"></span>
-        <span>Dernière mise à jour : <strong>Septembre 2026</strong> — Sources : Ministère ESR, OEC, CNCC, SIEC, Compta-Online</span>
+        <span>Dernière mise à jour : <strong>Décembre 2026</strong> — Sources : Ministère ESR, OEC, CNCC, SIEC, Compta-Online</span>
         <span style="margin-left:auto;font-size:11px;color:var(--muted)">Mise à jour recommandée tous les trimestres</span>
       </div>
       <div class="actu-grid reveal-stagger">
+        <div class="actu-card" onclick="showActu('actu-dec-9')" style="cursor:pointer">
+          <div class="actu-stripe" style="background:linear-gradient(90deg,var(--dec-light),var(--gold))"></div>
+          <div class="actu-body">
+            <div class="actu-meta"><span class="actu-cat" style="background:rgba(0,0,0,.05);color:var(--dec-light)">Examens</span><span class="actu-date">Déc. 2026</span></div><span class="actu-freshness fresh-new">🟢 Récent</span>
+            <h3>Calendrier 2027 : DEC, DCG et DSCG</h3>
+            <p>DEC : inscriptions du 11 janvier au 28 février, écrits le 4 mai 2027. DCG à partir du 24 mai, DSCG du 26 au 28 octobre.</p>
+            <span class="mission-read-more" style="color:var(--dec-light)">Lire l'article →</span>
+          </div>
+        </div>
         <div class="actu-card" onclick="showActu('actu-dec-8')" style="cursor:pointer">
           <div class="actu-stripe" style="background:linear-gradient(90deg,var(--dec-light),var(--gold))"></div>
           <div class="actu-body">
@@ -4406,7 +4480,7 @@ body.uni-dec [role="group"][tabindex]:focus-visible{outline-color:#9c7ae0}</styl
         <button class="back-btn" onclick="navGo('dec','home')">← Retour DEC</button>
         <span class="detail-label">Diplôme d'Expertise Comptable — Organisation</span>
         <h1 class="detail-title">Calendrier des épreuves DEC</h1>
-        <p class="detail-intro">Dates officielles des sessions 2026 (calendrier SIEC), délais d'inscription et compte à rebours jusqu'à la prochaine épreuve écrite.</p>
+        <p class="detail-intro">Dates officielles des sessions 2027 (calendrier SIEC), délais d'inscription et compte à rebours jusqu'à la prochaine épreuve écrite.</p>
         <div class="detail-icon-bg" aria-hidden="true">📅</div>
       </div>
     </div>
@@ -4419,7 +4493,7 @@ body.uni-dec [role="group"][tabindex]:focus-visible{outline-color:#9c7ae0}</styl
         <!-- Alerte dates indicatives -->
         <div style="background:#f3e8ff;border:1px solid #a855f7;border-left:4px solid #7c3aed;border-radius:0 6px 6px 0;padding:.8rem 1rem;margin-bottom:2rem;display:flex;gap:.6rem">
           <span style="font-size:1.1rem;flex-shrink:0">ℹ️</span>
-          <p style="font-size:12.5px;color:#4c1d95;line-height:1.7;margin:0"><strong>Calendrier officiel 2026</strong> publié par le <a href="https://siec.education.fr" target="_blank" style="color:#6d28d9;text-decoration:underline" rel="noopener">SIEC</a> (Maison des examens) — le DEC compte deux sessions par an, en mai et en novembre, comprenant chacune les trois épreuves. Les dates 2027 seront publiées par le SIEC : vérifiez toujours sur siec.education.fr avant de planifier.</p>
+          <p style="font-size:12.5px;color:#4c1d95;line-height:1.7;margin:0"><strong>Calendrier 2027</strong> publié par le <a href="https://siec.education.fr" target="_blank" style="color:#6d28d9;text-decoration:underline" rel="noopener">SIEC</a> (Maison des examens) — le DEC compte deux sessions par an, en mai et en novembre, comprenant chacune les trois épreuves. Les dates de novembre 2027 doivent encore être confirmées par arrêté : vérifiez toujours sur siec.education.fr avant de planifier.</p>
         </div>
 
         <!-- Tableau sessions -->
@@ -4453,7 +4527,7 @@ body.uni-dec [role="group"][tabindex]:focus-visible{outline-color:#9c7ae0}</styl
                 <li>La validation du stage (3 ans) est un préalable</li>
                 <li>Diplôme obtenu avec une moyenne générale ≥ 10/20 (coef. 1, 3 et 4), sans note éliminatoire (&lt; 6 aux écrits, &lt; 10 au mémoire)</li>
                 <li>Délai de 6 ans après l'attestation de fin de stage pour obtenir le diplôme ; à partir de novembre 2026, les notes ≥ 10 sont conservées 8 sessions</li>
-                <li>Mémoire : agrément du sujet obligatoire, demande déposée au moins 6 mois avant la session de soutenance</li>
+                <li>Mémoire : agrément du sujet obligatoire, demande à faire valider avant l'inscription à l'épreuve 3 (le délai de six mois a été supprimé par l'arrêté du 23 avril 2026)</li>
               </ul>
             </div>
             <div style="padding:1rem;background:var(--section-bg);border:1px solid var(--border);border-radius:6px">
@@ -4593,7 +4667,7 @@ var CENTRAL_EC_LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPAAAADwCAY
 
   // Version des données : à incrémenter si besoin de forcer le
   // rafraîchissement des JSON malgré un cache navigateur existant
-  var DATA_V = '2026-09-24a';
+  var DATA_V = '2026-12-31a';
 
   function load(k) {
     fetch('data/' + FILES[k] + '.json?v=' + DATA_V)
@@ -4757,9 +4831,9 @@ function buildSearchIndex() {
   add('ec','outils',"CaseWare — Audit et révision","CaseWare audit révision dossier documentation",function(){switchUni('ec');setTimeout(function(){showOutilCategorie('cat-ec-audit')},60)});
   add('ec','outils',"Intelligence artificielle en cabinet","IA intelligence artificielle cabinet ChatGPT Copilot Inqom automatisation",function(){switchUni('ec');setTimeout(function(){showOutilCategorie('cat-ec-ia')},60)});
   add('ec','ressources',"IA en cabinet — Guide complet","intelligence artificielle IA cabinet expert-comptable ChatGPT Copilot AI Act déontologie RGPD ROI prompts cas usage outils comparatif",function(){showIA()});
-  add('ec','ressources',"Chiffres utiles 2026 — barème kilométrique SMIC PMSS taux","barème kilométrique 2026 voiture moto vélo indemnité km SMIC PMSS PASS plafond sécu taux intérêt légal ILC IRL ICC indices loyer seuils TVA CAC",function(){showChiffresUtiles()});
+  add('ec','ressources',"Chiffres utiles 2027 — barème kilométrique SMIC PMSS taux","barème kilométrique 2026 voiture moto vélo indemnité km SMIC PMSS PASS plafond sécu taux intérêt légal ILC IRL ICC indices loyer seuils TVA CAC",function(){showChiffresUtiles()});
   add('ec','ressources',"Barème kilométrique 2026 — voiture moto vélo","barème kilométrique indemnité km 2026 voiture 5CV moto vélo électrique majoration 20% DGFiP frais réels",function(){showChiffresUtiles('km')});
-  add('ec','ressources',"PMSS PASS SMIC 2026 — plafonds sociaux","PMSS 4005 PASS 48060 SMIC 12,02 plafonds sociaux 2026 sécu retraite AGIRC ARRCO",function(){showChiffresUtiles('social')});
+  add('ec','ressources',"PMSS PASS SMIC 2027 — plafonds sociaux","PMSS 4075 PASS 48900 SMIC 12,51 plafonds sociaux 2027 2026 4005 48060 sécu retraite AGIRC ARRCO",function(){showChiffresUtiles('social')});
   add('ec','ressources',"Taux intérêt légal 2026 (S1 et S2) — pénalités retard","taux intérêt légal 2026 S2 2,75% 6,84% S1 2,62% 6,67% pénalités retard CGV B2B 8,25% 7,86% arrêté juin décembre",function(){showChiffresUtiles('taux')});
   add('ec','ressources',"Indices ILC IRL ICC 2026 — révision loyers","ILC indice loyer commercial IRL référence loyer habitation ICC coût construction révision bail",function(){showChiffresUtiles('indices')});
   add('ec','ressources',"Seuils TVA IS CAC 2026 — franchise réel simplifié","seuils TVA franchise base réel simplifié normal IS micro BIC BNC seuils CAC commissaire aux comptes",function(){showChiffresUtiles('seuils')});
@@ -4795,7 +4869,7 @@ function buildSearchIndex() {
 
   // ── FISCALITÉ & TVA ──────────────────────────────────────────
   add('ec','ressources',"Fiscalité & TVA — Guide pratique","TVA taxe valeur ajoutée IS impôt sociétés IR impôt revenu BIC BNC liasse fiscale CVAE crédits impôt CIR fiscalité entreprise",function(){showFiscal()});
-  add('ec','ressources',"TVA — Taux, régimes et seuils 2026","TVA taux normal 20% réduit 5,5% intermédiaire 10% super réduit 2,1% franchise base régime simplifié réel normal seuils 2026 CA déclaration CA3 CA12 85000 37500 93500 41250",function(){showFiscal('tva')});
+  add('ec','ressources',"TVA — Taux, régimes et seuils 2027","TVA taux normal 20% réduit 5,5% intermédiaire 10% super réduit 2,1% franchise base régime simplifié réel normal seuils 2026 CA déclaration CA3 CA12 85000 37500 93500 41250",function(){showFiscal('tva')});
   add('ec','ressources',"IS — Impôt sur les sociétés","IS impôt sociétés taux 25% PME 15% résultat fiscal réintégrations déductions acomptes 2065 liasse passage résultat comptable",function(){showFiscal('is')});
   add('ec','ressources',"IR — BIC BNC impôt revenu","IR impôt revenu BIC bénéfices industriels commerciaux BNC bénéfices non commerciaux BA agricoles micro-BIC micro-BNC barème tranches 2026",function(){showFiscal('ir')});
   add('ec','ressources',"Liasse fiscale — Formulaires et délais","liasse fiscale 2065 2050 2051 2052 2053 2054 2055 2058 2059 dépôt délai EDI-TDFC télédéclaration FEC contrôle fiscal",function(){showFiscal('liasse')});
@@ -4803,8 +4877,8 @@ function buildSearchIndex() {
   add('ec','ressources',"CIR — Crédit impôt recherche CII mécénat","CIR crédit impôt recherche CII innovation mécénat 244 quater B dépenses R&D remboursement PME JEI 2069-A",function(){showFiscal('credits')});
 
   // ── DROIT SOCIAL & PAIE ───────────────────────────────────
-  add('ec','ressources',"Droit social & Paie — Guide pratique 2026","SMIC 2026 cotisations sociales bulletin paie DSN contrats travail rupture licenciement rupture conventionnelle démission droit social",function(){showSocial()});
-  add('ec','ressources',"SMIC 2026 — Brut net coût employeur","SMIC 2026 12,02 euros 1823 euros brut net 1443 euros PMSS PASS revalorisation juin 2026 décret",function(){showSocial('smic')});
+  add('ec','ressources',"Droit social & Paie — Guide pratique 2027","SMIC 2027 2026 cotisations sociales bulletin paie DSN contrats travail rupture licenciement rupture conventionnelle démission droit social",function(){showSocial()});
+  add('ec','ressources',"SMIC 2027 — Brut et net","SMIC 2027 2026 12,51 euros 1897 euros brut net 1502 euros 12,02 12,31 PMSS PASS revalorisation juin 2026 décret",function(){showSocial('smic')});
   add('ec','ressources',"Cotisations sociales 2026 — barème URSSAF","cotisations sociales 2026 salariales patronales URSSAF CSG CRDS vieillesse retraite complémentaire AGIRC ARRCO chômage PMSS 4005 PASS 48060 RGDU réduction générale",function(){showSocial('cotisations')});
   add('ec','ressources',"Bulletin de paie — Structure et mentions obligatoires","bulletin paie fiche paie mentions obligatoires net social net imposable net à payer zones R3243 dématérialisation coffre-fort numérique",function(){showSocial('bulletin')});
   add('ec','ressources',"DSN — Déclaration Sociale Nominative calendrier","DSN déclaration sociale nominative calendrier 5 15 mois DPAE net-entreprises événementielle arrêt maladie",function(){showSocial('dsn')});
@@ -4958,6 +5032,12 @@ function buildSearchIndex() {
   add('dec','etudes',"Dispenses DCG — équivalences","dispenses DCG UE licence master équivalences VAE accords bilatéraux",function(){switchUni('dec');setTimeout(function(){showFormation(1)},60)});
   add('dec','etudes',"Dispenses DSCG — Master CCA","dispenses DSCG master CCA IAE université 5 UE sur 7 équivalences",function(){switchUni('dec');setTimeout(function(){showFormation(2)},60)});
   add('dec','etudes',"Alternance — BTS DCG DSCG","alternance apprentissage BTS DCG DSCG CFA contrat professionnalisation cabinet",function(){switchUni('dec');setTimeout(function(){showFormation(1)},60)});
+  add('ec','actu',"Loi de finances 2027","loi de finances 2027 LF barème impôt revenu 11855 30230 indemnités rupture PASS LMNP pensions pacte Papin conseil constitutionnel",function(){switchUni('ec');setTimeout(function(){showActu('actu-ec-10')},60)});
+  add('ec','actu',"Fin du régime simplifié de TVA","suppression régime simplifié TVA RSI CA12 CA3 trimestrielle 2027 acomptes 1 million",function(){switchUni('ec');setTimeout(function(){showActu('actu-ec-11')},60)});
+  add('ec','actu',"Paie 2027 — SMIC et PASS","SMIC 2027 12,51 1897 PASS 48900 PMSS 4075 LFSS 2027 paie RGDU",function(){switchUni('ec');setTimeout(function(){showActu('actu-ec-12')},60)});
+  add('ec','actu',"Intérêt légal S1 2027 et indices T3","taux intérêt légal premier semestre 2027 3,33 7,57 9,99 IRL 148,06 ILC 138,50 ICC 2113",function(){switchUni('ec');setTimeout(function(){showActu('actu-ec-13')},60)});
+  add('cac','actu',"ISA-FR — état d'avancement","ISA-FR NEP remplacement normes H2A 2029 2030 homologation",function(){switchUni('cac');setTimeout(function(){showActu('actu-cac-13')},60)});
+  add('dec','etudes',"Calendrier 2027 — DEC, DCG, DSCG","calendrier 2027 DEC DCG DSCG inscriptions 11 janvier 4 mai 16 novembre SIEC Cyclades dates",function(){switchUni('dec');setTimeout(function(){showActu('actu-dec-9')},60)});
   add('ec','actu',"Facture électronique — réforme entrée en vigueur le 1er septembre 2026","facture électronique 2026 1er septembre entrée en vigueur réception émission e-reporting GE ETI PME 2027 aucune sanction 2026 plateforme agréée PA annuaire nouvelles mentions obligatoires SIREN adresse livraison catégorie opération Factur-X",function(){switchUni('ec');setTimeout(function(){showActu('actu-ec-7')},60)});
   add('ec','actu',"81e Congrès de l'Ordre — septembre 2026","congrès ordre experts-comptables 81e septembre 2026 Paris Expo 8500 participants refondation cabinets facture électronique IA Damien Charrier",function(){switchUni('ec');setTimeout(function(){showActu('actu-ec-5')},60)});
   add('ec','actu',"Recrutement — partenariat Ordre / France Travail Pro","recrutement collaborateurs cabinets France Travail Pro partenariat ordre experts-comptables congrès 2026 pénurie",function(){switchUni('ec');setTimeout(function(){showActu('actu-ec-6')},60)});
@@ -5501,7 +5581,7 @@ window.addEventListener('load', function() {
    v65.5 — REPRENDRE / ÉPINGLÉS (localStorage) + BOÎTE À OUTILS
 ══════════════════════════════════════════════════════════ */
 var ROUTE_TITLES = {
-  'chiffres-utiles':'🔢 Chiffres utiles 2026','calculateur':'⚖️ Calculateur de seuils','veille':'📅 Timeline réglementaire',
+  'chiffres-utiles':'🔢 Chiffres utiles 2027','calculateur':'⚖️ Calculateur de seuils','veille':'📅 Timeline réglementaire',
   'fiscal':'📊 Fiscalité & TVA','social':'👥 Droit social & Paie','compta-gen':'📒 Comptabilité générale','ia':'🤖 IA en cabinet',
   'formes-juridiques':'🏛️ Formes juridiques','faq':'❓ FAQ pratique','glossaire':'📖 Glossaire','pcg-ifrs':'⚖️ PCG vs IFRS',
   'schema-structures':'🗂️ Schéma structures','plan-comptes':'🧾 Plan de comptes ANC','seuils':'📋 Seuils légaux','lettres':'✉️ Lettres de mission',
@@ -7028,12 +7108,12 @@ function wrapTablesForMobile(container) {
 
   // Ordre de priorité : actus les plus récentes d'abord
   var FEATURED = [
-    {id:'actu-ec-7',  uni:'ec',  label:'Expert-Comptable'},
-    {id:'actu-cac-11', uni:'cac', label:'Commissariat'},
-    {id:'actu-dec-8', uni:'dec', label:'Cursus DEC'},
-    {id:'actu-ec-5',  uni:'ec',  label:'Expert-Comptable'},
-    {id:'actu-cac-9', uni:'cac', label:'Commissariat'},
-    {id:'actu-dec-7', uni:'dec', label:'Cursus DEC'},
+    {id:'actu-ec-10', uni:'ec',  label:'Expert-Comptable'},
+    {id:'actu-cac-13', uni:'cac', label:'Commissariat'},
+    {id:'actu-dec-9', uni:'dec', label:'Cursus DEC'},
+    {id:'actu-ec-11', uni:'ec',  label:'Expert-Comptable'},
+    {id:'actu-ec-12', uni:'ec',  label:'Expert-Comptable'},
+    {id:'actu-ec-13', uni:'ec',  label:'Expert-Comptable'},
   ];
 
   // Ajout manuel d'une carte "Nouveau" pour la section Fiscalité
@@ -7054,7 +7134,7 @@ function wrapTablesForMobile(container) {
     card.className = 'qdn-item qdn-ec';
     card.innerHTML =
       '<div class="qdn-item-tag">Droit social & Paie</div>' +
-      '<div class="qdn-item-title">Nouveau — SMIC 2026, cotisations, bulletin, DSN, contrats et ruptures</div>' +
+      '<div class="qdn-item-title">Mis à jour — SMIC 2027, cotisations, bulletin, DSN, contrats et ruptures</div>' +
       '<div class="qdn-item-date">Mai 2026</div>';
     card.addEventListener('click', function(){ showSocial(); });
     grid.appendChild(card);
@@ -7090,7 +7170,7 @@ function wrapTablesForMobile(container) {
     card.className = 'qdn-item qdn-ec';
     card.innerHTML =
       '<div class="qdn-item-tag">Ressources pratiques</div>' +
-      '<div class="qdn-item-title">Nouveau — Chiffres utiles 2026 : barème km, PMSS, taux légal, ILC/IRL/ICC</div>' +
+      '<div class="qdn-item-title">Mis à jour — Chiffres utiles 2027 : barème km, PMSS, taux légal, ILC/IRL/ICC</div>' +
       '<div class="qdn-item-date">Mai 2026</div>';
     card.addEventListener('click', function(){ showChiffresUtiles(); });
     grid.appendChild(card);
@@ -10052,12 +10132,12 @@ Les sujets sont publiés par L'Étudiant dès la fin de l'épreuve.
         <button class="back-btn" onclick="currentUni?switchUni(currentUni):goToLanding()">&#x2190; Retour</button>
         <span class="detail-label" style="color:rgba(201,168,76,.7)">Référence rapide</span>
         <h1 class="detail-title">Seuils légaux — Tableau de bord</h1>
-        <p class="detail-intro">Seuils de nomination du CAC, taille des entreprises, délais de dépôt, délais légaux clés et calendrier CSRD. Mis à jour au 1ᵉʳ juillet 2026.</p>
+        <p class="detail-intro">Seuils de nomination du CAC, taille des entreprises, délais de dépôt, délais légaux clés et calendrier CSRD. Mis à jour en décembre 2026.</p>
       </div>
     </div>
     <div class="detail-body">
       <div style="max-width:1000px;margin:0 auto">
-<div style="background:#fffbe6;border:1px solid #f59e0b;border-left:4px solid #f59e0b;border-radius:0 6px 6px 0;padding:.75rem 1rem;margin-bottom:1rem;font-size:13px;color:#92400e;line-height:1.6">&#x1F4C5; <strong>Mise à jour :</strong> Juillet 2026 — Sources : Décret n° 2024-152 du 28 fév. 2024 (seuils CAC) · art. L. 823-1 C.com · Legifrance consolidé.</div><h2 style="font-size:16px;font-weight:700;color:#7f1d1d;border-bottom:2px solid #b91c1c;padding-bottom:.4rem;margin-bottom:1rem;margin-top:2rem">&#x1F534; Seuils de nomination obligatoire du CAC</h2><div style="background:#fff5f5;border:1px solid #fca5a5;border-left:4px solid #fca5a5;border-radius:0 6px 6px 0;padding:.75rem 1rem;margin-bottom:1rem;font-size:13px;color:#7f1d1d;line-height:1.6">&#x26A0;&#xFE0F; <strong>Loi PACTE :</strong> Le décret du 28 fév. 2024 a relevé les seuils (SA, SAS, SARL). <strong>2 des 3 critères</strong> doivent être dépassés sur 2 exercices consécutifs.</div><div style="overflow-x:auto;border:1px solid #e5e7eb;border-radius:8px;margin-bottom:1.5rem"><table style="width:100%;border-collapse:collapse"><thead><tr style="background:#1F3864"><th style="padding:.65rem .8rem;font-size:11px;font-weight:700;color:#fff;text-align:left;white-space:nowrap">Forme juridique</th><th style="padding:.65rem .8rem;font-size:11px;font-weight:700;color:#fff;text-align:center;white-space:nowrap">Bilan total</th><th style="padding:.65rem .8rem;font-size:11px;font-weight:700;color:#fff;text-align:center;white-space:nowrap">CA HT</th><th style="padding:.65rem .8rem;font-size:11px;font-weight:700;color:#fff;text-align:center;white-space:nowrap">Salariés</th><th style="padding:.65rem .8rem;font-size:11px;font-weight:700;color:#fff;text-align:center;white-space:nowrap">Texte</th></tr></thead><tbody><tr style="background:#fff9f0"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;font-weight:700;color:#b71c1c;">SA non cotée</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;font-weight:700;color:#b71c1c;">5 M€</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;font-weight:700;color:#b71c1c;">10 M€</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;font-weight:700;color:#b71c1c;">50</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;font-weight:700;color:#b71c1c;">Décret 28/02/2024</td></tr><tr style="background:#fff9f0"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;font-weight:700;color:#b71c1c;">SAS</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;font-weight:700;color:#b71c1c;">5 M€</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;font-weight:700;color:#b71c1c;">10 M€</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;font-weight:700;color:#b71c1c;">50</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;font-weight:700;color:#b71c1c;">Décret 28/02/2024</td></tr><tr style="background:#fff9f0"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;font-weight:700;color:#b71c1c;">SARL</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;font-weight:700;color:#b71c1c;">5 M€</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;font-weight:700;color:#b71c1c;">10 M€</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;font-weight:700;color:#b71c1c;">50</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;font-weight:700;color:#b71c1c;">Décret 28/02/2024</td></tr><tr style="background:#fafafa"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;">SNC / SCS</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">5 M€</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">10 M€</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">50</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Décret 28/02/2024</td></tr><tr style="background:#fafafa"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;">SA cotée / EIP</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Obligatoire sans seuil</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">—</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">—</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">L. 823-2 C.com</td></tr><tr style="background:#fafafa"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;">Associations (subv. > 153 000 €)</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Dès le 1ᵉʳ euro de subvention</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">—</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">—</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">L. 823-8</td></tr><tr style="background:#fafafa"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;">Groupe (seuils consolidés)</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">5 M€ (agrégé)</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">10 M€ (agrégé)</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">50</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">L. 823-3</td></tr></tbody></table></div><h2 style="font-size:16px;font-weight:700;color:#0d47a1;border-bottom:2px solid #1565c0;padding-bottom:.4rem;margin-bottom:1rem;margin-top:2rem">&#x1F535; Critères de taille des entreprises</h2><div style="background:#e3f2fd;border:1px solid #90caf9;border-left:4px solid #90caf9;border-radius:0 6px 6px 0;padding:.75rem 1rem;margin-bottom:1rem;font-size:13px;color:#0d47a1;line-height:1.6">Issus de la directive 2013/34/UE modifiée (directive déléguée 2023/2775) et du décret n° 2024-152 du 28 février 2024. <strong>2 des 3 critères</strong> dépassés sur 2 exercices. Déterminent les obligations comptables.</div><div style="overflow-x:auto;border:1px solid #e5e7eb;border-radius:8px;margin-bottom:1.5rem"><table style="width:100%;border-collapse:collapse"><thead><tr style="background:#1F3864"><th style="padding:.65rem .8rem;font-size:11px;font-weight:700;color:#fff;text-align:left;white-space:nowrap">Catégorie</th><th style="padding:.65rem .8rem;font-size:11px;font-weight:700;color:#fff;text-align:center;white-space:nowrap">Bilan total</th><th style="padding:.65rem .8rem;font-size:11px;font-weight:700;color:#fff;text-align:center;white-space:nowrap">CA HT</th><th style="padding:.65rem .8rem;font-size:11px;font-weight:700;color:#fff;text-align:center;white-space:nowrap">Salariés</th><th style="padding:.65rem .8rem;font-size:11px;font-weight:700;color:#fff;text-align:center;white-space:nowrap">Obligations principales</th></tr></thead><tbody><tr style="background:#fafafa"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;">Micro-entreprise</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">≤ 450 000 €</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">≤ 900 000 €</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">≤ 10</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Bilan ultra-simplifié, annexe allégée</td></tr><tr style="background:#fafafa"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;">Petite entreprise</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">≤ 7,5 M€</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">≤ 15 M€</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">≤ 50</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Bilan simplifié, annexe abrégée</td></tr><tr style="background:#fafafa"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;">Moyenne entreprise</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">≤ 25 M€</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">≤ 50 M€</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">≤ 250</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Comptes complets, rapport de gestion</td></tr><tr style="background:#fff9f0"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;font-weight:700;color:#b71c1c;">Grande entreprise</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;font-weight:700;color:#b71c1c;">> 25 M€</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;font-weight:700;color:#b71c1c;">> 50 M€</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;font-weight:700;color:#b71c1c;">> 250</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;font-weight:700;color:#b71c1c;">Comptes complets + obligations renforcées</td></tr><tr style="background:#fff9f0"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;font-weight:700;color:#b71c1c;">EIP (cotée / banque / assurance)</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;font-weight:700;color:#b71c1c;">Sans condition</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;font-weight:700;color:#b71c1c;">—</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;font-weight:700;color:#b71c1c;">—</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;font-weight:700;color:#b71c1c;">Audit obligatoire, co-CAC, ESEF, KAM</td></tr></tbody></table></div><h2 style="font-size:16px;font-weight:700;color:#1b5e20;border-bottom:2px solid #2e7d32;padding-bottom:.4rem;margin-bottom:1rem;margin-top:2rem">&#x1F7E2; Délais de dépôt des comptes au greffe</h2><div style="overflow-x:auto;border:1px solid #e5e7eb;border-radius:8px;margin-bottom:1.5rem"><table style="width:100%;border-collapse:collapse"><thead><tr style="background:#1F3864"><th style="padding:.65rem .8rem;font-size:11px;font-weight:700;color:#fff;text-align:left;white-space:nowrap">Forme juridique</th><th style="padding:.65rem .8rem;font-size:11px;font-weight:700;color:#fff;text-align:center;white-space:nowrap">Approbation</th><th style="padding:.65rem .8rem;font-size:11px;font-weight:700;color:#fff;text-align:center;white-space:nowrap">Dépôt au greffe</th><th style="padding:.65rem .8rem;font-size:11px;font-weight:700;color:#fff;text-align:center;white-space:nowrap">Exemple clôture 31/12</th><th style="padding:.65rem .8rem;font-size:11px;font-weight:700;color:#fff;text-align:center;white-space:nowrap">Sanction</th></tr></thead><tbody><tr style="background:#fafafa"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;">SA / SAS / SCA</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">6 mois après clôture</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">1 mois après AG</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">30 juin → 31 juillet</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Injonction sous astreinte (L. 123-5-1)</td></tr><tr style="background:#fafafa"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;">SARL</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">6 mois après clôture</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">1 mois après AG</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">30 juin → 31 juillet</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Injonction sous astreinte</td></tr><tr style="background:#fafafa"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;">Micro/Petite (option)</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">6 mois</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">1 mois</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">30 juin → 31 juillet</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Dépôt confidentiel possible (art. L. 232-25)</td></tr><tr style="background:#fafafa"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;">SNC / Société civile</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Pas d’obligation légale générale</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">—</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">—</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Sauf clause statutaire</td></tr><tr style="background:#fafafa"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;">Association loi 1901</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Pas d’obligation légale générale</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">—</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">—</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Sauf > 153 000 € de subventions</td></tr></tbody></table></div><h2 style="font-size:16px;font-weight:700;color:#1F3864;border-bottom:2px solid #c9a84c;padding-bottom:.4rem;margin-bottom:1rem;margin-top:2rem">&#x23F1; Délais légaux clés</h2><div style="overflow-x:auto;border:1px solid #e5e7eb;border-radius:8px;margin-bottom:1.5rem"><table style="width:100%;border-collapse:collapse"><thead><tr style="background:#1F3864"><th style="padding:.65rem .8rem;font-size:11px;font-weight:700;color:#fff;text-align:left;white-space:nowrap">Événement</th><th style="padding:.65rem .8rem;font-size:11px;font-weight:700;color:#fff;text-align:center;white-space:nowrap">SA</th><th style="padding:.65rem .8rem;font-size:11px;font-weight:700;color:#fff;text-align:center;white-space:nowrap">SAS</th><th style="padding:.65rem .8rem;font-size:11px;font-weight:700;color:#fff;text-align:center;white-space:nowrap">SARL</th><th style="padding:.65rem .8rem;font-size:11px;font-weight:700;color:#fff;text-align:center;white-space:nowrap">Texte</th></tr></thead><tbody><tr style="background:#fafafa"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;">Convocation AG ordinaire</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">15 j (21 j si nominatives)</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Selon statuts (min. 15 j)</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">15 j — lettre recommandée</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">L. 225-104 / L. 223-27</td></tr><tr style="background:#fafafa"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;">Approbation des comptes</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">6 mois après clôture</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">6 mois après clôture</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">6 mois après clôture</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">L. 225-100 / L. 223-26</td></tr><tr style="background:#fafafa"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;">Rapport CAC (avant AG)</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Avant envoi convocation</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Avant envoi convocation</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Avant envoi convocation</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">NEP 700</td></tr><tr style="background:#fafafa"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;">Distribution dividendes</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Dans les 9 mois après clôture</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Dans les 9 mois</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Dans les 9 mois</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">L. 232-12</td></tr><tr style="background:#fafafa"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;">Procédure d’alerte — 1ᵉʳ acte</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Dès constatation des faits</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Dès constatation</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Dès constatation</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">L. 234-1 / L. 234-2</td></tr><tr style="background:#fafafa"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;">Déclaration TRACFIN</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Sans délai après soupçon</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Sans délai</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Sans délai</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">L. 561-15 CMF</td></tr><tr style="background:#fafafa"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;">Facture électronique (émission grandes/ETI — réception toutes entreprises ; émission PME : sept. 2027)</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">1ᵉʳ sept. 2026</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">1ᵉʳ sept. 2026</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">1ᵉʳ sept. 2026</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Décret 2022-1299</td></tr></tbody></table></div><h2 style="font-size:16px;font-weight:700;color:#4c1d95;border-bottom:2px solid #6d28d9;padding-bottom:.4rem;margin-bottom:1rem;margin-top:2rem">&#x1F33F; Calendrier CSRD — Reporting de durabilité</h2><div style="background:#f3e8ff;border:1px solid #c4b5fd;border-left:4px solid #c4b5fd;border-radius:0 6px 6px 0;padding:.75rem 1rem;margin-bottom:1rem;font-size:13px;color:#4c1d95;line-height:1.6">La directive CSRD impose un reporting ESG vérifié par un OTI (CAC ou auditeur accrédité). Calendrier décalé de 2 ans pour les vagues 2 et 3 (directive « Stop the clock » (UE) 2025/794) ; champ recentré par le paquet Omnibus : > 1 000 salariés et CA > 450 M€.</div><div style="overflow-x:auto;border:1px solid #e5e7eb;border-radius:8px;margin-bottom:1.5rem"><table style="width:100%;border-collapse:collapse"><thead><tr style="background:#1F3864"><th style="padding:.65rem .8rem;font-size:11px;font-weight:700;color:#fff;text-align:left;white-space:nowrap">Entités concernées</th><th style="padding:.65rem .8rem;font-size:11px;font-weight:700;color:#fff;text-align:center;white-space:nowrap">1ᵉʳ application</th><th style="padding:.65rem .8rem;font-size:11px;font-weight:700;color:#fff;text-align:center;white-space:nowrap">Exercice</th><th style="padding:.65rem .8rem;font-size:11px;font-weight:700;color:#fff;text-align:center;white-space:nowrap">Assurance OTI</th></tr></thead><tbody><tr style="background:#fff9f0"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;font-weight:700;color:#b71c1c;">Grandes EIP > 500 sal. (ex-DPEF)</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;font-weight:700;color:#b71c1c;">Rapport 2025 (ex. 2024)</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;font-weight:700;color:#b71c1c;">2024</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;font-weight:700;color:#b71c1c;">Assurance limitée</td></tr><tr style="background:#fafafa"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;">Autres grandes entreprises (Omnibus : > 1 000 salariés et CA > 450 M€)</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Rapport 2028 (ex. 2027)</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">2027</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Assurance limitée</td></tr><tr style="background:#fafafa"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;">PME cotées (opt-out possible)</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Rapport 2029 (ex. 2028)</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">2028</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Assurance limitée</td></tr><tr style="background:#fafafa"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;">PME non cotées volontaires</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Volontaire</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">—</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Facultative</td></tr></tbody></table></div>        <div style="border-top:1px solid var(--border);padding-top:1rem;margin-top:1.5rem;font-size:11.5px;color:var(--muted);line-height:1.7"><strong>Sources :</strong> Décret n° 2024-152 du 28/02/2024 · Code de commerce consolidé · Règlement UE 2023/2772 (ESRS) · Décret 2022-1299 · <a href="https://www.legifrance.gouv.fr" target="_blank" rel="noopener" style="color:var(--navy-light)">legifrance.gouv.fr</a><br><strong>&#x26A0;</strong> Ces seuils peuvent évoluer. Vérifiez toujours la version consolidée avant toute décision.</div>
+<div style="background:#fffbe6;border:1px solid #f59e0b;border-left:4px solid #f59e0b;border-radius:0 6px 6px 0;padding:.75rem 1rem;margin-bottom:1rem;font-size:13px;color:#92400e;line-height:1.6">&#x1F4C5; <strong>Mise à jour :</strong> Décembre 2026 — Sources : Décret n° 2024-152 du 28 fév. 2024 (seuils CAC) · art. L. 823-1 C.com · Legifrance consolidé.</div><h2 style="font-size:16px;font-weight:700;color:#7f1d1d;border-bottom:2px solid #b91c1c;padding-bottom:.4rem;margin-bottom:1rem;margin-top:2rem">&#x1F534; Seuils de nomination obligatoire du CAC</h2><div style="background:#fff5f5;border:1px solid #fca5a5;border-left:4px solid #fca5a5;border-radius:0 6px 6px 0;padding:.75rem 1rem;margin-bottom:1rem;font-size:13px;color:#7f1d1d;line-height:1.6">&#x26A0;&#xFE0F; <strong>Loi PACTE :</strong> Le décret du 28 fév. 2024 a relevé les seuils (SA, SAS, SARL). <strong>2 des 3 critères</strong> doivent être dépassés sur 2 exercices consécutifs.</div><div style="overflow-x:auto;border:1px solid #e5e7eb;border-radius:8px;margin-bottom:1.5rem"><table style="width:100%;border-collapse:collapse"><thead><tr style="background:#1F3864"><th style="padding:.65rem .8rem;font-size:11px;font-weight:700;color:#fff;text-align:left;white-space:nowrap">Forme juridique</th><th style="padding:.65rem .8rem;font-size:11px;font-weight:700;color:#fff;text-align:center;white-space:nowrap">Bilan total</th><th style="padding:.65rem .8rem;font-size:11px;font-weight:700;color:#fff;text-align:center;white-space:nowrap">CA HT</th><th style="padding:.65rem .8rem;font-size:11px;font-weight:700;color:#fff;text-align:center;white-space:nowrap">Salariés</th><th style="padding:.65rem .8rem;font-size:11px;font-weight:700;color:#fff;text-align:center;white-space:nowrap">Texte</th></tr></thead><tbody><tr style="background:#fff9f0"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;font-weight:700;color:#b71c1c;">SA non cotée</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;font-weight:700;color:#b71c1c;">5 M€</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;font-weight:700;color:#b71c1c;">10 M€</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;font-weight:700;color:#b71c1c;">50</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;font-weight:700;color:#b71c1c;">Décret 28/02/2024</td></tr><tr style="background:#fff9f0"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;font-weight:700;color:#b71c1c;">SAS</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;font-weight:700;color:#b71c1c;">5 M€</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;font-weight:700;color:#b71c1c;">10 M€</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;font-weight:700;color:#b71c1c;">50</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;font-weight:700;color:#b71c1c;">Décret 28/02/2024</td></tr><tr style="background:#fff9f0"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;font-weight:700;color:#b71c1c;">SARL</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;font-weight:700;color:#b71c1c;">5 M€</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;font-weight:700;color:#b71c1c;">10 M€</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;font-weight:700;color:#b71c1c;">50</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;font-weight:700;color:#b71c1c;">Décret 28/02/2024</td></tr><tr style="background:#fafafa"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;">SNC / SCS</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">5 M€</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">10 M€</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">50</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Décret 28/02/2024</td></tr><tr style="background:#fafafa"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;">SA cotée / EIP</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Obligatoire sans seuil</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">—</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">—</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">L. 823-2 C.com</td></tr><tr style="background:#fafafa"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;">Associations (subv. > 153 000 €)</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Dès le 1ᵉʳ euro de subvention</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">—</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">—</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">L. 823-8</td></tr><tr style="background:#fafafa"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;">Groupe (seuils consolidés)</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">5 M€ (agrégé)</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">10 M€ (agrégé)</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">50</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">L. 823-3</td></tr></tbody></table></div><h2 style="font-size:16px;font-weight:700;color:#0d47a1;border-bottom:2px solid #1565c0;padding-bottom:.4rem;margin-bottom:1rem;margin-top:2rem">&#x1F535; Critères de taille des entreprises</h2><div style="background:#e3f2fd;border:1px solid #90caf9;border-left:4px solid #90caf9;border-radius:0 6px 6px 0;padding:.75rem 1rem;margin-bottom:1rem;font-size:13px;color:#0d47a1;line-height:1.6">Issus de la directive 2013/34/UE modifiée (directive déléguée 2023/2775) et du décret n° 2024-152 du 28 février 2024. <strong>2 des 3 critères</strong> dépassés sur 2 exercices. Déterminent les obligations comptables.</div><div style="overflow-x:auto;border:1px solid #e5e7eb;border-radius:8px;margin-bottom:1.5rem"><table style="width:100%;border-collapse:collapse"><thead><tr style="background:#1F3864"><th style="padding:.65rem .8rem;font-size:11px;font-weight:700;color:#fff;text-align:left;white-space:nowrap">Catégorie</th><th style="padding:.65rem .8rem;font-size:11px;font-weight:700;color:#fff;text-align:center;white-space:nowrap">Bilan total</th><th style="padding:.65rem .8rem;font-size:11px;font-weight:700;color:#fff;text-align:center;white-space:nowrap">CA HT</th><th style="padding:.65rem .8rem;font-size:11px;font-weight:700;color:#fff;text-align:center;white-space:nowrap">Salariés</th><th style="padding:.65rem .8rem;font-size:11px;font-weight:700;color:#fff;text-align:center;white-space:nowrap">Obligations principales</th></tr></thead><tbody><tr style="background:#fafafa"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;">Micro-entreprise</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">≤ 450 000 €</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">≤ 900 000 €</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">≤ 10</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Bilan ultra-simplifié, annexe allégée</td></tr><tr style="background:#fafafa"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;">Petite entreprise</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">≤ 7,5 M€</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">≤ 15 M€</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">≤ 50</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Bilan simplifié, annexe abrégée</td></tr><tr style="background:#fafafa"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;">Moyenne entreprise</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">≤ 25 M€</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">≤ 50 M€</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">≤ 250</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Comptes complets, rapport de gestion</td></tr><tr style="background:#fff9f0"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;font-weight:700;color:#b71c1c;">Grande entreprise</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;font-weight:700;color:#b71c1c;">> 25 M€</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;font-weight:700;color:#b71c1c;">> 50 M€</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;font-weight:700;color:#b71c1c;">> 250</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;font-weight:700;color:#b71c1c;">Comptes complets + obligations renforcées</td></tr><tr style="background:#fff9f0"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;font-weight:700;color:#b71c1c;">EIP (cotée / banque / assurance)</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;font-weight:700;color:#b71c1c;">Sans condition</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;font-weight:700;color:#b71c1c;">—</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;font-weight:700;color:#b71c1c;">—</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;font-weight:700;color:#b71c1c;">Audit obligatoire, co-CAC, ESEF, KAM</td></tr></tbody></table></div><h2 style="font-size:16px;font-weight:700;color:#1b5e20;border-bottom:2px solid #2e7d32;padding-bottom:.4rem;margin-bottom:1rem;margin-top:2rem">&#x1F7E2; Délais de dépôt des comptes au greffe</h2><div style="overflow-x:auto;border:1px solid #e5e7eb;border-radius:8px;margin-bottom:1.5rem"><table style="width:100%;border-collapse:collapse"><thead><tr style="background:#1F3864"><th style="padding:.65rem .8rem;font-size:11px;font-weight:700;color:#fff;text-align:left;white-space:nowrap">Forme juridique</th><th style="padding:.65rem .8rem;font-size:11px;font-weight:700;color:#fff;text-align:center;white-space:nowrap">Approbation</th><th style="padding:.65rem .8rem;font-size:11px;font-weight:700;color:#fff;text-align:center;white-space:nowrap">Dépôt au greffe</th><th style="padding:.65rem .8rem;font-size:11px;font-weight:700;color:#fff;text-align:center;white-space:nowrap">Exemple clôture 31/12</th><th style="padding:.65rem .8rem;font-size:11px;font-weight:700;color:#fff;text-align:center;white-space:nowrap">Sanction</th></tr></thead><tbody><tr style="background:#fafafa"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;">SA / SAS / SCA</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">6 mois après clôture</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">1 mois après AG</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">30 juin → 31 juillet</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Injonction sous astreinte (L. 123-5-1)</td></tr><tr style="background:#fafafa"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;">SARL</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">6 mois après clôture</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">1 mois après AG</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">30 juin → 31 juillet</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Injonction sous astreinte</td></tr><tr style="background:#fafafa"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;">Micro/Petite (option)</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">6 mois</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">1 mois</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">30 juin → 31 juillet</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Dépôt confidentiel possible (art. L. 232-25)</td></tr><tr style="background:#fafafa"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;">SNC / Société civile</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Pas d’obligation légale générale</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">—</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">—</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Sauf clause statutaire</td></tr><tr style="background:#fafafa"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;">Association loi 1901</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Pas d’obligation légale générale</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">—</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">—</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Sauf > 153 000 € de subventions</td></tr></tbody></table></div><h2 style="font-size:16px;font-weight:700;color:#1F3864;border-bottom:2px solid #c9a84c;padding-bottom:.4rem;margin-bottom:1rem;margin-top:2rem">&#x23F1; Délais légaux clés</h2><div style="overflow-x:auto;border:1px solid #e5e7eb;border-radius:8px;margin-bottom:1.5rem"><table style="width:100%;border-collapse:collapse"><thead><tr style="background:#1F3864"><th style="padding:.65rem .8rem;font-size:11px;font-weight:700;color:#fff;text-align:left;white-space:nowrap">Événement</th><th style="padding:.65rem .8rem;font-size:11px;font-weight:700;color:#fff;text-align:center;white-space:nowrap">SA</th><th style="padding:.65rem .8rem;font-size:11px;font-weight:700;color:#fff;text-align:center;white-space:nowrap">SAS</th><th style="padding:.65rem .8rem;font-size:11px;font-weight:700;color:#fff;text-align:center;white-space:nowrap">SARL</th><th style="padding:.65rem .8rem;font-size:11px;font-weight:700;color:#fff;text-align:center;white-space:nowrap">Texte</th></tr></thead><tbody><tr style="background:#fafafa"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;">Convocation AG ordinaire</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">15 j (21 j si nominatives)</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Selon statuts (min. 15 j)</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">15 j — lettre recommandée</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">L. 225-104 / L. 223-27</td></tr><tr style="background:#fafafa"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;">Approbation des comptes</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">6 mois après clôture</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">6 mois après clôture</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">6 mois après clôture</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">L. 225-100 / L. 223-26</td></tr><tr style="background:#fafafa"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;">Rapport CAC (avant AG)</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Avant envoi convocation</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Avant envoi convocation</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Avant envoi convocation</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">NEP 700</td></tr><tr style="background:#fafafa"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;">Distribution dividendes</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Dans les 9 mois après clôture</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Dans les 9 mois</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Dans les 9 mois</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">L. 232-12</td></tr><tr style="background:#fafafa"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;">Procédure d’alerte — 1ᵉʳ acte</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Dès constatation des faits</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Dès constatation</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Dès constatation</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">L. 234-1 / L. 234-2</td></tr><tr style="background:#fafafa"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;">Déclaration TRACFIN</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Sans délai après soupçon</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Sans délai</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Sans délai</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">L. 561-15 CMF</td></tr><tr style="background:#fafafa"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;">Facture électronique (émission grandes/ETI — réception toutes entreprises ; émission PME : sept. 2027)</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">1ᵉʳ sept. 2026</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">1ᵉʳ sept. 2026</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">1ᵉʳ sept. 2026</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Décret 2022-1299</td></tr></tbody></table></div><h2 style="font-size:16px;font-weight:700;color:#4c1d95;border-bottom:2px solid #6d28d9;padding-bottom:.4rem;margin-bottom:1rem;margin-top:2rem">&#x1F33F; Calendrier CSRD — Reporting de durabilité</h2><div style="background:#f3e8ff;border:1px solid #c4b5fd;border-left:4px solid #c4b5fd;border-radius:0 6px 6px 0;padding:.75rem 1rem;margin-bottom:1rem;font-size:13px;color:#4c1d95;line-height:1.6">La directive CSRD impose un reporting ESG vérifié par un OTI (CAC ou auditeur accrédité). Calendrier décalé de 2 ans pour les vagues 2 et 3 (directive « Stop the clock » (UE) 2025/794) ; champ recentré par le paquet Omnibus : > 1 000 salariés et CA > 450 M€.</div><div style="overflow-x:auto;border:1px solid #e5e7eb;border-radius:8px;margin-bottom:1.5rem"><table style="width:100%;border-collapse:collapse"><thead><tr style="background:#1F3864"><th style="padding:.65rem .8rem;font-size:11px;font-weight:700;color:#fff;text-align:left;white-space:nowrap">Entités concernées</th><th style="padding:.65rem .8rem;font-size:11px;font-weight:700;color:#fff;text-align:center;white-space:nowrap">1ᵉʳ application</th><th style="padding:.65rem .8rem;font-size:11px;font-weight:700;color:#fff;text-align:center;white-space:nowrap">Exercice</th><th style="padding:.65rem .8rem;font-size:11px;font-weight:700;color:#fff;text-align:center;white-space:nowrap">Assurance OTI</th></tr></thead><tbody><tr style="background:#fff9f0"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;font-weight:700;color:#b71c1c;">Grandes EIP > 500 sal. (ex-DPEF)</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;font-weight:700;color:#b71c1c;">Rapport 2025 (ex. 2024)</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;font-weight:700;color:#b71c1c;">2024</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;font-weight:700;color:#b71c1c;">Assurance limitée</td></tr><tr style="background:#fafafa"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;">Autres grandes entreprises (Omnibus : > 1 000 salariés et CA > 450 M€)</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Rapport 2028 (ex. 2027)</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">2027</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Assurance limitée</td></tr><tr style="background:#fafafa"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;">PME cotées</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Hors champ (directive Omnibus)</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">—</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Facultative (norme volontaire)</td></tr><tr style="background:#fafafa"><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:left;">PME non cotées volontaires</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Volontaire</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">—</td><td style="padding:.6rem .8rem;font-size:12px;color:#374151;border-bottom:1px solid #f0f0f0;text-align:center;">Facultative</td></tr></tbody></table></div>        <div style="border-top:1px solid var(--border);padding-top:1rem;margin-top:1.5rem;font-size:11.5px;color:var(--muted);line-height:1.7"><strong>Sources :</strong> Décret n° 2024-152 du 28/02/2024 · Code de commerce consolidé · Règlement UE 2023/2772 (ESRS) · Décret 2022-1299 · <a href="https://www.legifrance.gouv.fr" target="_blank" rel="noopener" style="color:var(--navy-light)">legifrance.gouv.fr</a><br><strong>&#x26A0;</strong> Ces seuils peuvent évoluer. Vérifiez toujours la version consolidée avant toute décision.</div>
       </div>
     </div>
   </div>
@@ -10933,9 +11013,9 @@ Les sujets sont publiés par L'Étudiant dès la fin de l'épreuve.
             <button class="faq-q" onclick="toggleFaq(this)">Mon client PME est-il concerné par la facture électronique en 2026 ?<span class="faq-arrow">▾</span></button>
             <div class="faq-a">
               <ul>
-                <li><strong>Réception obligatoire pour tous dès le 1er septembre 2026</strong> — toutes les entreprises assujetties à la TVA doivent être en mesure de recevoir des factures électroniques via une PDP ou le PPF</li>
+                <li><strong>Réception obligatoire pour tous dès le 1er septembre 2026</strong> — toutes les entreprises assujetties à la TVA doivent être en mesure de recevoir des factures électroniques via une plateforme agréée (PA)</li>
                 <li><strong>Émission obligatoire :</strong> GE et ETI → 1er septembre 2026 / PME → 1er septembre 2027 / TPE → 1er septembre 2027 également (confirmé par l'arrêté de décembre 2024)</li>
-                <li><strong>Ce que vous devez faire maintenant :</strong> choisir une PDP (liste des 101+ agréées sur impots.gouv.fr), paramétrer le logiciel de facturation, former le client</li>
+                <li><strong>Ce que vous devez faire maintenant :</strong> choisir une plateforme agréée (liste des 101+ agréées sur impots.gouv.fr), paramétrer le logiciel de facturation, former le client</li>
                 <li><strong>Format attendu :</strong> Factur-X (PDF enrichi), UBL ou CII — votre logiciel de production comptable gère en principe la conversion</li>
               </ul>
               <button class="faq-ref" onclick="switchUni('ec');setTimeout(function(){navGo('ec','outils')},60)">→ Outils EC — Logiciels PDP agréés</button>
@@ -10946,7 +11026,7 @@ Les sujets sont publiés par L'Étudiant dès la fin de l'épreuve.
             <button class="faq-q" onclick="toggleFaq(this)">Mon client vient de dépasser les seuils d'audit légal — que se passe-t-il ?<span class="faq-arrow">▾</span></button>
             <div class="faq-a">
               <ul>
-                <li><strong>La règle des 2/3 :</strong> les seuils doivent être dépassés pendant <strong>deux exercices consécutifs</strong> avant que l'obligation se déclenche (sauf SA qui y est soumise de plein droit)</li>
+                <li><strong>La règle des 2/3 :</strong> les seuils doivent être dépassés pendant <strong>deux exercices consécutifs</strong> avant que l'obligation se déclenche (règle applicable aussi aux SA non cotées depuis la loi PACTE)</li>
                 <li><strong>Seuils post-PACTE :</strong> CA > 10 M€ OU bilan > 5 M€ OU salariés > 50 (2 sur 3 requis)</li>
                 <li><strong>Délai de nomination :</strong> le CAC doit être nommé dans les 5 ans suivant la constitution ou dès que les seuils sont atteints, par décision de l'AG ordinaire</li>
                 <li><strong>Si vous êtes EC de la société :</strong> vous ne pouvez pas être nommé CAC de ce client (incompatibilité totale)</li>
@@ -11000,14 +11080,14 @@ Les sujets sont publiés par L'Étudiant dès la fin de l'épreuve.
         <button class="back-btn" id="veille-back-btn" style="color:#a8e8c8">← Retour</button>
         <span class="detail-label" style="color:rgba(168,232,200,.7)">Veille réglementaire 2024–2028</span>
         <h1 class="detail-title">Timeline réglementaire — Échéances à venir</h1>
-        <p class="detail-intro">Tous les textes importants pour la profession, classés chronologiquement. Filtrez par thème pour ne voir que ce qui vous concerne. Mis à jour en mai 2026.</p>
+        <p class="detail-intro">Tous les textes importants pour la profession, classés chronologiquement. Filtrez par thème pour ne voir que ce qui vous concerne. Mis à jour en décembre 2026.</p>
       </div>
     </div>
     <div class="detail-body">
       <div style="max-width:860px;margin:0 auto;padding:2rem 1.5rem 4rem">
 
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:1.5rem;flex-wrap:wrap">
-          <span class="maj-badge"><span class="maj-dot"></span>Mis à jour : Septembre 2026</span>
+          <span class="maj-badge"><span class="maj-dot"></span>Mis à jour : Décembre 2026</span>
           <button class="print-btn" onclick="window.print()">🖨️ Imprimer la timeline</button>
         </div>
 
@@ -11036,9 +11116,9 @@ Les sujets sont publiés par L'Étudiant dès la fin de l'épreuve.
           <div class="tl-item" data-tags="csrd">
             <div class="tl-dot tl-past"></div>
             <div class="tl-card">
-              <div class="tl-date">Janvier 2024 (exercice 2023)</div>
+              <div class="tl-date">2025 (exercice 2024)</div>
               <div class="tl-title">CSRD — 1re vague : grandes EIP (>500 salariés)</div>
-              <div class="tl-desc">Première publication des rapports de durabilité conformes à la CSRD pour les entreprises déjà soumises à la NFRD. Les EIP de plus de 500 salariés publient leur rapport en 2024 sur l'exercice 2023.</div>
+              <div class="tl-desc">Première publication des rapports de durabilité conformes à la CSRD pour les entreprises déjà soumises à la NFRD. Les EIP de plus de 500 salariés publient leur premier rapport en 2025 sur l'exercice 2024.</div>
               <div class="tl-tags"><span class="tl-tag tl-tag-cac">CAC / OTI</span><span class="tl-tag tl-tag-all">CSRD</span></div>
             </div>
           </div>
@@ -11068,7 +11148,7 @@ Les sujets sont publiés par L'Étudiant dès la fin de l'épreuve.
             <div class="tl-card">
               <div class="tl-date">Février 2026</div>
               <div class="tl-title">Directive "Omnibus" — Périmètre CSRD simplifié</div>
-              <div class="tl-desc">La directive "Omnibus" (COM(2025)87) réduit le périmètre des entreprises soumises à la CSRD (> 1 000 salariés et CA > 450 M€) et allège les obligations. Combinée à la directive « Stop the clock » (UE) 2025/794, elle reporte la 2e vague à 2028 (exercice 2027).</div>
+              <div class="tl-desc">La directive « Omnibus » (UE) 2026/470, publiée au JOUE le 26 février 2026 et en vigueur depuis le 18 mars 2026, réduit le périmètre des entreprises soumises à la CSRD (> 1 000 salariés et CA > 450 M€) et allège les obligations. Combinée à la directive « Stop the clock » (UE) 2025/794, elle reporte la 2e vague à 2028 (exercice 2027).</div>
               <div class="tl-tags"><span class="tl-tag tl-tag-cac">CAC / OTI</span><span class="tl-tag tl-tag-all">CSRD</span></div>
             </div>
           </div>
@@ -11110,7 +11190,7 @@ Les sujets sont publiés par L'Étudiant dès la fin de l'épreuve.
             <div class="tl-card" style="border-left:3px solid var(--gold)">
               <div class="tl-date" style="color:#7b5e0a;font-weight:700">🔴 Depuis le 2 février 2025 — EN VIGUEUR</div>
               <div class="tl-title">AI Act européen — Obligation de formation IA pour les cabinets</div>
-              <div class="tl-desc">L'AI Act (Règlement UE 2024/1689) impose depuis le 2 février 2025 une obligation de "AI literacy" (art. 4) : les collaborateurs utilisant des systèmes IA doivent disposer d'une formation adéquate. L'OEC propose une charte-type. Applicable à tous les cabinets utilisant ChatGPT, Copilot ou des outils IA intégrés. Prochaine échéance : août 2026, application aux systèmes à haut risque (annexe III).</div>
+              <div class="tl-desc">L'AI Act (Règlement UE 2024/1689) impose depuis le 2 février 2025 une obligation de "AI literacy" (art. 4) : les collaborateurs utilisant des systèmes IA doivent disposer d'une formation adéquate. L'OEC propose une charte-type. Applicable à tous les cabinets utilisant ChatGPT, Copilot ou des outils IA intégrés. Le Digital Omnibus (juillet 2026) a assoupli l'article 4 (plus de niveau précis imposé) et reporté au 2 décembre 2027 les obligations des systèmes à haut risque de l'annexe III.</div>
               <div class="tl-tags"><span class="tl-tag tl-tag-ec">EC</span><span class="tl-tag tl-tag-cac">CAC</span><span class="tl-tag tl-tag-all">IA / Réglementation</span></div>
             </div>
           </div>
@@ -11125,13 +11205,33 @@ Les sujets sont publiés par L'Étudiant dès la fin de l'épreuve.
             </div>
           </div>
 
+          <div class="tl-item" data-tags="ec">
+            <div class="tl-dot tl-now"></div>
+            <div class="tl-card" style="border-left:3px solid #e53935">
+              <div class="tl-date" style="color:#e53935;font-weight:700">🔴 1er janvier 2027</div>
+              <div class="tl-title">Fin du régime simplifié de TVA et loi de finances pour 2027</div>
+              <div class="tl-desc">La CA12 et ses acomptes disparaissent : CA3 trimestrielle jusqu'à 1 M€ de CA HT, mensuelle au-delà. Dernière CA12 au plus tard le 4 mai 2027 (exercice clos le 31 décembre 2026). La loi n° 2026-1330 du 30 décembre 2026 revalorise le barème de l'IR de 2,2 %. PASS porté à 48 900 €.</div>
+              <div class="tl-tags"><span class="tl-tag tl-tag-ec">EC</span><span class="tl-tag tl-tag-all">Fiscalité</span><span class="tl-tag tl-tag-urgent">En vigueur</span></div>
+            </div>
+          </div>
+
+          <div class="tl-item" data-tags="ec cac">
+            <div class="tl-dot tl-soon"></div>
+            <div class="tl-card">
+              <div class="tl-date">📅 Mai 2027</div>
+              <div class="tl-title">Session DEC de mai 2027</div>
+              <div class="tl-desc">Inscriptions du 11 janvier au 28 février 2027. Écrits le mardi 4 mai, oraux du 3 au 21 mai, résultats le 2 juillet 2027 (calendrier SIEC).</div>
+              <div class="tl-tags"><span class="tl-tag tl-tag-all">DEC</span></div>
+            </div>
+          </div>
+
           <!-- FUTURS -->
           <div class="tl-item" data-tags="facture ec">
             <div class="tl-dot tl-future"></div>
             <div class="tl-card">
               <div class="tl-date">📅 1er septembre 2027</div>
               <div class="tl-title">Facture électronique — Émission obligatoire pour les PME et TPE</div>
-              <div class="tl-desc">Toutes les PME et TPE assujetties à la TVA doivent émettre leurs factures B2B via une PDP ou le PPF. C'est l'échéance qui concernera la majorité du portefeuille client d'un cabinet EC.</div>
+              <div class="tl-desc">Toutes les PME et TPE assujetties à la TVA doivent émettre leurs factures B2B via une plateforme agréée (PA). C'est l'échéance qui concernera la majorité du portefeuille client d'un cabinet EC.</div>
               <div class="tl-tags"><span class="tl-tag tl-tag-ec">EC</span><span class="tl-tag tl-tag-all">Facture électronique</span></div>
             </div>
           </div>
@@ -11139,9 +11239,9 @@ Les sujets sont publiés par L'Étudiant dès la fin de l'épreuve.
           <div class="tl-item" data-tags="csrd cac">
             <div class="tl-dot tl-future"></div>
             <div class="tl-card">
-              <div class="tl-date">📅 2029 (exercice 2028)</div>
+              <div class="tl-date">❌ Supprimée par la directive Omnibus</div>
               <div class="tl-title">CSRD — 3e vague : PME cotées sur marchés réglementés UE</div>
-              <div class="tl-desc">Reportée de deux ans par la directive « Stop the clock » (UE) 2025/794 : les PME cotées sur un marché réglementé de l'UE (hors micro-entités) publieront leur rapport de durabilité selon des ESRS simplifiés en 2029 sur l'exercice 2028, avec possibilité de dérogation supplémentaire.</div>
+              <div class="tl-desc">D'abord reportée à l'exercice 2028, cette vague n'a plus lieu d'être : la directive Omnibus (UE) 2026/470 réserve la CSRD aux entreprises de plus de 1 000 salariés et 450 M€ de CA. Les PME cotées peuvent publier volontairement selon la norme simplifiée. Transposition attendue au plus tard le 19 mars 2027.</div>
               <div class="tl-tags"><span class="tl-tag tl-tag-cac">CAC / OTI</span><span class="tl-tag tl-tag-all">CSRD</span></div>
             </div>
           </div>
@@ -11781,7 +11881,7 @@ function buildCountdown() {
   if (!el || el.dataset.built) return;
   el.dataset.built = '1';
   // Prochaine épreuve écrite : dates officielles du calendrier SIEC (à compléter chaque année)
-  var DATES_ECRITS_DEC = [new Date(2026, 4, 5, 10, 30), new Date(2026, 10, 10, 10, 30)];
+  var DATES_ECRITS_DEC = [new Date(2027, 4, 4, 10, 30), new Date(2027, 10, 16, 10, 30)];
   var now = new Date();
   var target = null;
   for (var i = 0; i < DATES_ECRITS_DEC.length; i++) {
@@ -11819,31 +11919,40 @@ function buildSessions() {
   el.dataset.built = '1';
   var sessions = [
     {
-      nom: 'Session de novembre 2026 — Épreuves écrites 1 et 2',
+      nom: 'Session de mai 2027 — Épreuves écrites 1 et 2',
       coef: '1 et 3', duree: '1h + 4h30', type: 'Écrit',
-      inscriptions: 'Du 6 juillet au 31 août 2026 (17h) — closes',
-      epreuve: 'Mardi 10 novembre 2026 : déontologie 10h30–11h30, révision 14h–18h30',
-      resultats: 'Jury national le 7 janvier 2027 — résultats le 8 janvier 2027',
+      inscriptions: 'Du lundi 11 janvier au dimanche 28 février 2027 (17h)',
+      epreuve: 'Mardi 4 mai 2027 : déontologie 10h30–11h30, révision 14h–18h30',
+      resultats: 'Jury national le 1er juillet 2027 — résultats le 2 juillet 2027',
       color: '#4527a0',
       notes: 'Épreuve 1 (réglementation professionnelle et déontologie, QRC ou QCM, sans documents) et épreuve 2 (révision légale et contractuelle, cas pratiques, documentation autorisée). Note éliminatoire &lt; 6/20. Tiers-temps : 10h30–11h50 et 13h30–19h30.'
     },
     {
-      nom: 'Session de novembre 2026 — Épreuve 3 (Mémoire — soutenance)',
+      nom: 'Session de mai 2027 — Épreuve 3 (Mémoire — soutenance)',
       coef: 4, duree: '1h max.', type: 'Oral',
-      inscriptions: 'Dépôt des mémoires sur Dexco du 1er septembre (10h) au 7 septembre 2026 (16h)',
-      epreuve: 'Oraux les 9, 12 et 13 novembre, du 16 au 20 et du 23 au 27 novembre 2026',
-      resultats: 'Jury national le 7 janvier 2027 — résultats le 8 janvier 2027',
+      inscriptions: 'Dépôt des mémoires sur Dexco du 1er mars (10h) au 8 mars 2027 (16h)',
+      epreuve: 'Oraux les 3 et 5 mai, du 10 au 14 et du 18 au 21 mai 2027',
+      resultats: 'Jury national le 1er juillet 2027 — résultats le 2 juillet 2027',
       color: '#6a1b9a',
-      notes: 'Soutenance d\'une heure au maximum devant deux examinateurs (dans la mesure du possible, l\'un d\'eux a donné l\'agrément du sujet) : exposé d\'environ dix minutes, puis questions. Note éliminatoire &lt; 10/20. Agrément préalable du sujet obligatoire.'
+      notes: 'Soutenance d\'une heure au maximum devant deux examinateurs : exposé d\'environ dix minutes, puis questions. Note éliminatoire &lt; 10/20. Agrément préalable du sujet obligatoire.'
     },
     {
-      nom: 'Session de mai 2026 — Épreuves 1, 2 et 3 (terminée)',
+      nom: 'Session de novembre 2027 — Épreuves 1, 2 et 3',
       coef: '—', duree: 'idem', type: 'Écrit + oral',
-      inscriptions: 'Du 12 janvier au 28 février 2026 — dépôt des mémoires du 2 au 6 mars 2026',
-      epreuve: 'Écrits le mardi 5 mai 2026 — oraux du 4 au 22 mai 2026',
-      resultats: 'Jury national le 2 juillet 2026 — résultats le 3 juillet 2026',
+      inscriptions: 'Du 5 juillet au 31 août 2027 (17h) — dépôt des mémoires du 1er au 7 septembre 2027',
+      epreuve: 'Écrits le mardi 16 novembre 2027 — oraux du 8 au 10, le 15, du 17 au 19 et du 22 au 26 novembre',
+      resultats: 'Jury national le 6 janvier 2028 — résultats le 7 janvier 2028',
+      color: '#283593',
+      notes: 'Mêmes épreuves et même format que la session de mai. Dates du calendrier SIEC, à confirmer par arrêté.'
+    },
+    {
+      nom: 'Session de novembre 2026 (épreuves passées — résultats à venir)',
+      coef: '—', duree: 'idem', type: 'Écrit + oral',
+      inscriptions: 'Closes depuis le 31 août 2026',
+      epreuve: 'Écrits le 10 novembre 2026 — oraux du 9 au 27 novembre 2026',
+      resultats: 'Jury national le 7 janvier 2027 — résultats le 8 janvier 2027',
       color: '#37474f',
-      notes: 'Session de printemps : mêmes épreuves et même format que la session de novembre. Le DEC compte deux sessions ordinaires par an.'
+      notes: 'Résultats à consulter sur le site du SIEC à compter du vendredi 8 janvier 2027.'
     }
   ];
   el.innerHTML = sessions.map(function(s) {
@@ -12257,7 +12366,7 @@ function showChiffresUtiles(section) {
   }
   var sidebar = wrapBodyWithTOC('chiffres-utiles-body');
   buildTOCFromAnchors(bodyEl, sidebar, 'cu-sec-', '#1a2e5a');
-  injectContextBar('pg-chiffres-utiles', 'Chiffres utiles 2026', 'Guides & chiffres', "navGo('ec','ressources')");   // v65.5
+  injectContextBar('pg-chiffres-utiles', 'Chiffres utiles 2027', 'Guides & chiffres', "navGo('ec','ressources')");   // v65.5
   if (section) {
     setTimeout(function() {
       var el = document.getElementById('cu-sec-' + section);
@@ -12306,40 +12415,37 @@ function buildChiffresUtiles() {
   }
 
   // ══ SECTION 0 — Vue d\'ensemble ══
-  var html = SEC('overview', '🔢', 'Chiffres clés 2026', 'Tableau de bord des principaux barèmes et plafonds applicables en 2026.');
+  var html = SEC('overview', '🔢', 'Chiffres clés 2027', 'Tableau de bord des principaux barèmes et plafonds applicables au 1er janvier 2027.');
 
   html += '<div style="display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1.4rem">'
     + CARD2('#1a2e5a','🚗','Barème km — 5 CV','0,636 €/km','≤ 5 000 km · +20 % élec.')
-    + CARD2('#1a5a2e','🏥','PMSS 2026','4 005 €','PASS = 48 060 €/an')
-    + CARD2('#2e1a5a','💶','Intérêt légal pro S2','2,75 %','Particuliers : 6,84 %')
-    + CARD2('#5a2e1a','⚖️','Pénalités de retard min.','8,25 %','= 3 × taux légal pro (S2 2026)')
+    + CARD2('#1a5a2e','🏥','PMSS 2027','4 075 €','PASS = 48 900 €/an')
+    + CARD2('#2e1a5a','💶','Intérêt légal pro S1 2027','3,33 %','Particuliers : 7,57 %')
+    + CARD2('#5a2e1a','⚖️','Pénalités de retard min.','9,99 %','= 3 × taux légal pro (S1 2027)')
     + '</div>';
 
   html += TABLE(
-    ['Référence','Valeur 2026','Base légale'],
+    ['Référence','Valeur','Base légale'],
     [
-      ['SMIC horaire (janv.)','12,02 €','Décret n° 2025-1228 du 17 déc. 2025'],
-      ['SMIC horaire (juin)','12,31 €','Arrêté du 22 mai 2026 — en vigueur au 1er juin 2026'],
-      ['SMIC mensuel brut (janv.)','1 823,03 €','35h/sem. × 52/12'],
-      ['PMSS','4 005 €/mois','Arrêté 22 déc. 2025'],
-      ['PASS','48 060 €/an','= 12 × PMSS'],
-      ['Taux intérêt légal pro S1','2,62 %','Arrêté 15 déc. 2025, JO 26 déc.'],
-      ['Taux intérêt légal particuliers S1','6,67 %','Arrêté 15 déc. 2025, JO 26 déc.'],
-      ['Taux intérêt légal pro S2','2,75 %','Arrêté 26 juin 2026, JO 30 juin'],
-      ['Taux intérêt légal particuliers S2','6,84 %','Arrêté 26 juin 2026, JO 30 juin'],
-      ['Pénalités de retard min. (CGV B2B)','8,25 % (S2) — 7,86 % (S1)','= 3 × taux légal pro du semestre'],
+      ['SMIC horaire brut','12,51 €','Décret n° 2026-1082 du 25 nov. 2026 — en vigueur depuis le 1er déc. 2026, inchangé au 1er janv. 2027'],
+      ['SMIC mensuel brut (35 h)','1 897,35 €','35h/sem. × 52/12'],
+      ['PMSS 2027','4 075 €/mois','Arrêté du 18 nov. 2026, JO 28 nov. (2026 : 4 005 €)'],
+      ['PASS 2027','48 900 €/an','= 12 × PMSS (2026 : 48 060 €)'],
+      ['Taux intérêt légal pro — S1 2027','3,33 %','Arrêté 17 déc. 2026, JO 24 déc. (S2 2026 : 2,75 %)'],
+      ['Taux intérêt légal particuliers — S1 2027','7,57 %','Arrêté 17 déc. 2026, JO 24 déc. (S2 2026 : 6,84 %)'],
+      ['Pénalités de retard min. (CGV B2B)','9,99 %','= 3 × taux légal pro du S1 2027 (S2 2026 : 8,25 %)'],
       ['Indemnité km vélo (ancien dispositif)','0,25 €/km','Remplacée par le FMD depuis 2020'],
       ['Forfait mobilités durables','600 €/an','900 € si cumul abonnement TC'],
-      ['Abattement frais réels plafonné (salaires)','14 555 €','Min. 509 €'],
+      ['Abattement de 10 % plafonné (salaires, revenus 2025)','14 555 €','Min. 509 € — montants pour les revenus 2026 à confirmer par le BOFiP'],
     ],
     'Sources : arrêtés JO, DGFiP, URSSAF — vérifier les valeurs avant utilisation professionnelle'
   );
   html += END();
 
   // ══ SECTION 1 — Barème kilométrique ══
-  html += SEC('km', '🚗', 'Barème kilométrique 2026', 'Arrêté du 27 mars 2023 (JO 7 avril 2023) — reconduit à l\'identique depuis 2023. S\'applique aux revenus 2025 déclarés en 2026.');
+  html += SEC('km', '🚗', 'Barème kilométrique', 'Arrêté du 27 mars 2023 (JO 7 avril 2023) — reconduit à l\'identique depuis 2023. Dernier barème publié : revenus 2025 déclarés en 2026. Le barème des revenus 2026 est attendu au 1er trimestre 2027.');
 
-  html += ALERT('📌 <strong>Majoration +20 %</strong> pour les véhicules <strong>100 % électriques</strong> (voitures, motos, cyclomoteurs). Les hybrides en sont exclus. Exemple : 5 CV, 12 000 km → (12 000 × 0,357 + 1 395) × 1,20 = <strong>6 826 €</strong>.', '#1a2e5a');
+  html += ALERT('📌 <strong>Majoration +20 %</strong> pour les véhicules <strong>100 % électriques</strong> (voitures, motos, cyclomoteurs). Les hybrides en sont exclus. Exemple : 5 CV, 12 000 km → (12 000 × 0,357 + 1 395) × 1,20 = <strong>6 815 €</strong>.', '#1a2e5a');
 
   html += '<h3 style="font-size:14px;font-weight:700;margin:.8rem 0 .4rem;color:var(--text)">Voitures (automobiles) — plafond 7 CV fiscaux</h3>';
   html += TABLE(
@@ -12387,38 +12493,39 @@ function buildChiffresUtiles() {
   html += END();
 
   // ══ SECTION 2 — Plafonds sociaux ══
-  html += SEC('social', '🏥', 'Plafonds sociaux 2026 — PMSS & PASS', 'Arrêté du 22 décembre 2025 — applicable au 1er janvier 2026.');
+  html += SEC('social', '🏥', 'Plafonds sociaux 2027 — PMSS & PASS', 'Arrêté du 18 novembre 2026 (JO du 28 novembre 2026) — applicable au 1er janvier 2027.');
 
   html += '<div style="display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1.2rem">'
-    + CARD2('#1a5a2e','📅','PMSS mensuel','4 005 €','Plafond Mensuel SS')
-    + CARD2('#1a5a2e','📆','PASS annuel','48 060 €','= 12 × 4 005 €')
-    + CARD2('#1a3060','💼','SMIC horaire janv.','12,02 €','1 823,03 € brut/mois')
-    + CARD2('#5a3020','📈','SMIC horaire juin','12,31 €','Officiel au 1er juin 2026')
+    + CARD2('#1a5a2e','📅','PMSS mensuel','4 075 €','Plafond Mensuel SS')
+    + CARD2('#1a5a2e','📆','PASS annuel','48 900 €','= 12 × 4 075 €')
+    + CARD2('#1a3060','💼','SMIC horaire brut','12,51 €','Depuis le 1er déc. 2026')
+    + CARD2('#5a3020','📈','SMIC mensuel brut','1 897,35 €','35 h — net indicatif 1 501,94 €')
     + '</div>';
 
   html += TABLE(
-    ['Plafond','Valeur 2026','Usage principal'],
+    ['Plafond','Valeur 2027','Usage principal'],
     [
-      ['PMSS (mensuel)','4 005 €','Base cotisations plafonnées — Tranche 1 AGIRC-ARRCO'],
-      ['PASS (annuel)','48 060 €','Plafond retraite, assurance vie, Madelin, etc.'],
-      ['PASS × 4 (assurance chômage)','192 240 €','Plafond cotisation chômage patronale'],
-      ['PASS × 8 (AGIRC-ARRCO T2)','384 480 €','Plafond Tranche 2 complémentaire'],
-      ['SMIC brut mensuel (janv.–mai 2026)','1 823,03 €','Base RGDU (réduction générale)'],
-      ['SMIC brut mensuel (juin 2026+)','1 867,02 €','Arrêté du 22 mai 2026 — 1er juin 2026'],
+      ['PMSS (mensuel)','4 075 €','Base cotisations plafonnées — Tranche 1 AGIRC-ARRCO'],
+      ['PASS (annuel)','48 900 €','Plafond retraite, assurance vie, Madelin, etc.'],
+      ['PASS × 4 (assurance chômage)','195 600 €','Plafond cotisation chômage patronale'],
+      ['PASS × 8 (AGIRC-ARRCO T2)','391 200 €','Plafond Tranche 2 complémentaire'],
+      ['SMIC brut mensuel (janv.–mai 2026)','1 823,03 €','12,02 €/h'],
+      ['SMIC brut mensuel (juin–nov. 2026)','1 867,02 €','12,31 €/h — arrêté du 22 mai 2026'],
+      ['SMIC brut mensuel (depuis déc. 2026)','1 897,35 €','12,51 €/h — décret du 25 nov. 2026 ; pas de nouvelle hausse au 1er janv. 2027 (hors Mayotte : 10,03 €/h)'],
     ],
-    'Source : arrêté DGS du 22 déc. 2025'
+    'Sources : arrêté du 18 nov. 2026 (plafonds), service-public.gouv.fr (SMIC)'
   );
 
   html += ALERT('⚖️ <strong>RGDU — réduction générale dégressive unique</strong> : depuis le 1er janvier 2026, elle remplace la réduction Fillon et les taux réduits maladie/famille. Réduction dégressive jusqu\'à 3 SMIC (décret n° 2025-1446 du 31 déc. 2025). Vérifier le calculateur URSSAF en ligne pour chaque bulletin.', '#1a5a2e');
   html += END();
 
   // ══ SECTION 3 — Taux d'intérêt légal ══
-  html += SEC('taux', '📉', 'Taux d\'intérêt légal 2026', 'S1 : arrêté du 15 décembre 2025 (JO du 26 décembre 2025). S2 : arrêté du 26 juin 2026 (JO du 30 juin 2026), applicable du 1er juillet au 31 décembre 2026.');
+  html += SEC('taux', '📉', 'Taux d\'intérêt légal — 1er semestre 2027', 'Arrêté du 17 décembre 2026 (JO du 24 décembre 2026), applicable du 1er janvier au 30 juin 2027.');
 
   html += '<div style="display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1.2rem">'
-    + CARD2('#2e1a5a','🏢','Taux pro (S2 2026)','2,75 %','Créances entre professionnels')
-    + CARD2('#1a2e5a','👤','Taux particuliers (S2)','6,84 %','Créances envers particuliers')
-    + CARD2('#5a1a1a','⚠️','Pénalités retard min.','8,25 %','= 3 × taux légal pro')
+    + CARD2('#2e1a5a','🏢','Taux pro (S1 2027)','3,33 %','Créances entre professionnels')
+    + CARD2('#1a2e5a','👤','Taux particuliers (S1 2027)','7,57 %','Créancier particulier (hors besoins pro)')
+    + CARD2('#5a1a1a','⚠️','Pénalités retard min.','9,99 %','= 3 × taux légal pro')
     + '</div>';
 
   html += TABLE(
@@ -12426,9 +12533,10 @@ function buildChiffresUtiles() {
     [
       ['S2 2025','2,76 %','6,65 %','8,28 %'],
       ['S1 2026','2,62 %','6,67 %','7,86 %'],
-      ['<strong>S2 2026</strong>','<strong>2,75 %</strong>','<strong>6,84 %</strong>','<strong>8,25 %</strong>'],
+      ['S2 2026','2,75 %','6,84 %','8,25 %'],
+      ['<strong>S1 2027</strong>','<strong>3,33 %</strong>','<strong>7,57 %</strong>','<strong>9,99 %</strong>'],
     ],
-    'Taux définis semestriellement — taux du S1 2027 attendus fin décembre 2026'
+    'Taux définis semestriellement — taux du S2 2027 attendus fin juin 2027'
   );
 
   html += '<h3 style="font-size:14px;font-weight:700;margin:.8rem 0 .4rem;color:var(--text)">Formule de calcul des intérêts de retard</h3>';
@@ -12436,23 +12544,24 @@ function buildChiffresUtiles() {
     + 'Intérêts = (Somme due × Jours de retard × Taux applicable) / (365 × 100)'
     + '</div>';
 
-  html += ALERT('📄 <strong>Mentions obligatoires CGV (art. L441-10 C. com.)</strong> : Les CGV entre professionnels doivent mentionner le taux des pénalités de retard. Ce taux ne peut être inférieur à <strong>3 fois le taux légal professionnel</strong>, soit <strong>8,25 % au S2 2026</strong> (7,86 % au S1). Une indemnité forfaitaire de 40 € pour frais de recouvrement est également due de plein droit.', '#2e1a5a');
+  html += ALERT('📄 <strong>Mentions obligatoires CGV (art. L441-10 C. com.)</strong> : Les CGV entre professionnels doivent mentionner le taux des pénalités de retard. Ce taux ne peut être inférieur à <strong>3 fois le taux légal professionnel</strong>, soit <strong>9,99 % au S1 2027</strong> (8,25 % au S2 2026). Une indemnité forfaitaire de 40 € pour frais de recouvrement est également due de plein droit.', '#2e1a5a');
   html += END();
 
   // ══ SECTION 4 — Indices ILC / IRL / ICC ══
   html += SEC('indices', '📊', 'Indices ILC · IRL · ICC', 'Indices publiés trimestriellement par l\'INSEE — utiles pour révisions de loyers commerciaux, baux résidentiels et contrats de construction.');
 
-  html += ALERT('🔄 Les indices sont publiés trimestriellement avec environ 45 jours de décalage. Cette page affiche les dernières valeurs publiées au 24 septembre 2026. Pour les valeurs plus récentes, consultez <strong>insee.fr</strong> ou le site <strong>Service-Public.fr</strong>.', '#5a3a10');
+  html += ALERT('🔄 Les indices sont publiés trimestriellement avec environ 45 jours de décalage. Cette page affiche les dernières valeurs publiées au 31 décembre 2026. Pour les valeurs plus récentes, consultez <strong>insee.fr</strong> ou le site <strong>Service-Public.fr</strong>.', '#5a3a10');
 
   html += '<h3 style="font-size:14px;font-weight:700;margin:.8rem 0 .4rem;color:var(--text)">ILC — Indice des Loyers Commerciaux</h3>';
   html += '<div style="font-size:12.5px;color:var(--muted);margin-bottom:.5rem;line-height:1.6">Référence pour la révision des loyers commerciaux et artisanaux (art. L145-34 C. com.). Composé à 75 % de l\'indice des prix à la consommation (hors tabac et loyers) et à 25 % de l\'ICC.</div>';
   html += TABLE(
     ['Trimestre','Valeur ILC','Variation annuelle'],
     [
-      ['T1 2025','135,87','+0,96 %'],
+      ['T3 2025','137,09','−0,45 %'],
       ['T4 2025','134,62','−0,50 %'],
       ['T1 2026','135,26','−0,45 %'],
-      ['<strong>T2 2026</strong>','<strong>137,16</strong>','<strong>+0,26 %</strong>'],
+      ['T2 2026','137,16','+0,26 %'],
+      ['<strong>T3 2026</strong>','<strong>138,50</strong>','<strong>+1,03 %</strong>'],
     ],
     'Source : INSEE — Vérifier les valeurs actualisées sur insee.fr/fr/statistiques'
   );
@@ -12462,9 +12571,11 @@ function buildChiffresUtiles() {
   html += TABLE(
     ['Trimestre','Valeur IRL','Variation annuelle'],
     [
-      ['T1 2025','145,47','—'],
+      ['T3 2025','145,77','+0,87 %'],
+      ['T4 2025','145,78','+0,79 %'],
       ['T1 2026','146,60','+0,78 %'],
-      ['<strong>T2 2026</strong>','<strong>148,37</strong>','<strong>+1,15 %</strong>'],
+      ['T2 2026','148,37','+1,15 %'],
+      ['<strong>T3 2026</strong>','<strong>148,06</strong>','<strong>+1,57 %</strong>'],
     ],
     'Source : INSEE — Consulter service-public.fr pour les calculs de révision'
   );
@@ -12474,8 +12585,11 @@ function buildChiffresUtiles() {
   html += TABLE(
     ['Trimestre','Valeur ICC','Variation annuelle'],
     [
-      ['T4 2025','2 058','—'],
-      ['<strong>T1 2026</strong>','<strong>2 084</strong>','<strong>−2,89 %</strong>'],
+      ['T3 2025','2 056','−4,06 %'],
+      ['T4 2025','2 058','−2,37 %'],
+      ['T1 2026','2 084','−2,89 %'],
+      ['T2 2026','2 103','+0,81 %'],
+      ['<strong>T3 2026</strong>','<strong>2 113</strong>','<strong>+2,77 %</strong>'],
     ],
     'Source : INSEE — Vérifier les valeurs actualisées sur insee.fr'
   );
@@ -12489,7 +12603,7 @@ function buildChiffresUtiles() {
   html += END();
 
   // ══ SECTION 5 — Seuils légaux et fiscaux ══
-  html += SEC('seuils', '⚖️', 'Seuils légaux et fiscaux', 'Principaux seuils de déclenchement d\'obligations en 2026.');
+  html += SEC('seuils', '⚖️', 'Seuils légaux et fiscaux', 'Principaux seuils de déclenchement d\'obligations en 2027.');
 
   html += '<h3 style="font-size:14px;font-weight:700;margin:.8rem 0 .4rem;color:var(--text)">Seuils d\'obligation CAC (Décret n° 2024-152 du 28 fév. 2024)</h3>';
   html += TABLE(
@@ -12497,20 +12611,21 @@ function buildChiffresUtiles() {
     [
       ['SA, SARL, SAS, SNC, etc.','Bilan > 5 M€ / CA > 10 M€ / Salariés > 50','CAC légal obligatoire'],
       ['Associations > 153 000 €/an de subventions publiques','Subventions > 153 000 €/an','CAC légal obligatoire'],
-      ['Entités d\'intérêt public (EIP)','Banques, assurances, cotées','CAC légal — normes ISA-FR'],
+      ['Entités d\'intérêt public (EIP)','Banques, assurances, cotées','CAC légal — NEP et règlement (UE) n° 537/2014'],
     ],
     'En dessous des seuils : mission contractuelle possible (NP 2910 ou NP 2400)'
   );
 
-  html += '<h3 style="font-size:14px;font-weight:700;margin:.8rem 0 .4rem;color:var(--text)">Seuils régimes TVA 2026</h3>';
+  html += '<h3 style="font-size:14px;font-weight:700;margin:.8rem 0 .4rem;color:var(--text)">Seuils régimes TVA 2027</h3>';
   html += TABLE(
     ['Régime','Activités commerciales (BIC)','Prestations de services (BNC/BIC)','Libéraux (BNC)'],
     [
       ['Franchise en base (art. 293B)','85 000 €','37 500 €','37 500 €'],
-      ['Réel simplifié','85 000 € → 945 000 €','37 500 € → 286 000 €','37 500 € → 286 000 €'],
-      ['Réel normal','> 945 000 €','> 286 000 €','> 286 000 €'],
+      ['Réel normal — CA3 trimestrielle','CA HT ≤ 1 000 000 €','CA HT ≤ 1 000 000 €','CA HT ≤ 1 000 000 €'],
+      ['Réel normal — CA3 mensuelle','CA HT > 1 000 000 €','CA HT > 1 000 000 €','CA HT > 1 000 000 €'],
+      ['Réel simplifié (CA12)','Supprimé','Supprimé','Supprimé'],
     ],
-    'Seuils appréciés sur le CA N−1 — franchise perdue dès le jour de dépassement du seuil majoré (93 500 € / 41 250 €) ; RSI TVA supprimé au 1er janvier 2027 (art. 38, LF 2025)'
+    'Seuils appréciés sur le CA N−1 — franchise perdue dès le jour de dépassement du seuil majoré (93 500 € / 41 250 €) ; régime simplifié de TVA supprimé au 1er janvier 2027 (art. 38, LF 2025), hors exploitants agricoles'
   );
 
   html += '<h3 style="font-size:14px;font-weight:700;margin:.8rem 0 .4rem;color:var(--text)">Seuils régimes IR/IS</h3>';
@@ -13863,51 +13978,52 @@ function buildSocial() {
     el.innerHTML = ''
 
   /* ══ SMIC ══ */
-  + SEC('smic','💶','SMIC 2026 — Salaire Minimum Interprofessionnel de Croissance','Code du travail art. L3231-1 s. — Décret n° 2025-1228 du 17 déc. 2025')
+  + SEC('smic','💶','SMIC 2027 — Salaire Minimum Interprofessionnel de Croissance','Code du travail art. L3231-1 s. — Décret n° 2026-1082 du 25 nov. 2026')
 
   + '<p style="font-size:13.5px;color:var(--text);line-height:1.75;margin-bottom:1rem">Le SMIC est le salaire horaire minimum légal en France. Aucun employeur ne peut rémunérer un salarié en dessous de ce seuil pour un travail effectif. Il est revalorisé au minimum chaque 1er janvier, et automatiquement en cours d\'année si l\'inflation dépasse 2 % depuis la dernière revalorisation.</p>'
 
-  + '<div style="background:#e3f2fd;border:1px solid #90caf9;border-radius:8px;padding:.9rem 1.2rem;font-size:13px;color:#0d47a1;margin-bottom:1.2rem;line-height:1.65">📢 <strong>Revalorisation en cours d\'année :</strong> Au 1er juin 2026, le SMIC est revalorisé de +2,41 % (inflation constatée au 13 mai 2026). Taux horaire brut : <strong>12,31 €</strong> — mensuel brut : <strong>1 867,02 €</strong> — net estimé : <strong>~1 478 €</strong> (décret paru — en vigueur depuis le 1er juin 2026).</div>'
+  + '<div style="background:#e3f2fd;border:1px solid #90caf9;border-radius:8px;padding:.9rem 1.2rem;font-size:13px;color:#0d47a1;margin-bottom:1.2rem;line-height:1.65">📢 <strong>Pas de nouvelle hausse au 1er janvier 2027 :</strong> la revalorisation annuelle a été avancée au 1er décembre 2026 (+1,6 %). Taux horaire brut : <strong>12,51 €</strong> — mensuel brut : <strong>1 897,35 €</strong> — net indicatif : <strong>1 501,94 €</strong>. Seul le SMIC de Mayotte augmente au 1er janvier 2027 (10,03 €/h).</div>'
 
   + '<div style="overflow-x:auto;border:1px solid var(--border);border-radius:6px;margin-bottom:1.2rem"><table style="width:100%;border-collapse:collapse;font-size:13px;min-width:560px">'
-  + TH(['Période','Taux horaire brut','Mensuel brut (35h)','Net estimé (non-cadre)','Coût employeur indicatif'])
+  + TH(['Période','Taux horaire brut','Mensuel brut (35h)','Net estimé (non-cadre)','Annuel brut (35h)'])
   + '<tbody>'
-  + TR(['1er janv. → 31 mai 2026','12,02 €','1 823,03 €','~1 443 €','~2 042 € (avant RGDU)'], false)
-  + TR(['1er juin 2026 →','12,31 €','1 867,02 €','~1 478 €','~2 092 € (estimé)'], true)
+  + TR(['1er janv. → 31 mai 2026','12,02 €','1 823,03 €','~1 443 €','21 876,40 €'], false)
+  + TR(['1er juin → 30 nov. 2026','12,31 €','1 867,02 €','~1 478 €','22 404,20 €'], true)
+  + TR(['1er déc. 2026 → (inchangé au 1er janv. 2027)','12,51 €','1 897,35 €','~1 502 €','22 768,20 €'], false)
   + '</tbody></table></div>'
-  + '<p style="font-size:12px;color:var(--muted);margin-bottom:1.2rem;line-height:1.6">Sources : Décret n°2025-1228 du 17 déc. 2025 et décret de revalorisation au 1er juin 2026 — info.gouv.fr. Le net est indicatif : il varie selon la mutuelle, la prévoyance et le taux de PAS du salarié. La réduction générale dégressive unique (RGDU, 2026) peut réduire significativement le coût employeur au niveau du SMIC.</p>'
+  + '<p style="font-size:12px;color:var(--muted);margin-bottom:1.2rem;line-height:1.6">Sources : décrets n° 2025-1228 du 17 déc. 2025 et n° 2026-1082 du 25 nov. 2026, arrêté du 22 mai 2026 — service-public.gouv.fr. Le net est indicatif : il varie selon la mutuelle, la prévoyance et le taux de PAS du salarié. La réduction générale dégressive unique (RGDU, 2026) peut réduire significativement le coût employeur au niveau du SMIC.</p>'
 
   + G2(
-    BOX('#e8f5e9','#a5d6a7','#1b5e20','📐','Calcul du SMIC mensuel','SMIC mensuel brut = taux horaire × 151,67 h (35h × 52/12).<br>1er janv. 2026 : 12,02 € × 151,67 = <strong>1 823,03 €</strong>.<br>Le net s\'obtient après déduction des cotisations salariales (~20,8 % du brut) : CSG/CRDS (9,70 % × 98,25 %), vieillesse plafonnée (6,90 %), retraite complémentaire AGIRC-ARRCO T1 (3,15 %)…'),
+    BOX('#e8f5e9','#a5d6a7','#1b5e20','📐','Calcul du SMIC mensuel','SMIC mensuel brut = taux horaire × 151,67 h (35h × 52/12).<br>Depuis le 1er déc. 2026 : 12,51 € × 35 × 52/12 = <strong>1 897,35 €</strong>.<br>Le net s\'obtient après déduction des cotisations salariales (~20,8 % du brut) : CSG/CRDS (9,70 % × 98,25 %), vieillesse plafonnée (6,90 %), retraite complémentaire AGIRC-ARRCO T1 (3,15 %)…'),
     BOX('#fff3e0','#ffcc80','#e65100','⚠️','SMIC et rémunérations à exclure','N\'entrent pas dans la comparaison SMIC : frais professionnels, remboursements de frais, indemnités de trajet, primes exceptionnelles non contractuelles, participation/intéressement. Entrent dans le calcul : salaire de base, avantages en nature, primes de productivité régulières.')
   )
 
   + '<div style="overflow-x:auto;border:1px solid var(--border);border-radius:6px;margin-bottom:1.2rem"><table style="width:100%;border-collapse:collapse;font-size:13px;min-width:500px">'
-  + TH(['Catégorie','% du SMIC','Brut mensuel indicatif (janv. 2026)'])
+  + TH(['Catégorie','% du SMIC','Brut mensuel indicatif (janv. 2027)'])
   + '<tbody>'
-  + TR(['Apprenti < 18 ans, 1re année','27 %','492 €'], false)
-  + TR(['Apprenti 18-20 ans, 1re année','43 %','784 €'], true)
-  + TR(['Apprenti 21-25 ans, 1re année','53 %','966 €'], false)
-  + TR(['Apprenti ≥ 26 ans','100 %','1 823 €'], true)
-  + TR(['Contrat pro < 21 ans (sans bac)','55 %','1 003 €'], false)
-  + TR(['Contrat pro ≥ 26 ans','85 % min. ou SMIC','1 550 € min.'], true)
+  + TR(['Apprenti < 18 ans, 1re année','27 %','512 €'], false)
+  + TR(['Apprenti 18-20 ans, 1re année','43 %','816 €'], true)
+  + TR(['Apprenti 21-25 ans, 1re année','53 %','1 006 €'], false)
+  + TR(['Apprenti ≥ 26 ans','100 %','1 897 €'], true)
+  + TR(['Contrat pro < 21 ans (sans bac)','55 %','1 044 €'], false)
+  + TR(['Contrat pro ≥ 26 ans','SMIC, ou 85 % du minimum conventionnel si plus favorable','1 897 € min.'], true)
   + '</tbody></table></div>'
 
   /* ══ COTISATIONS ══ */
-  + SEC('cotisations','📊','Cotisations sociales 2026 — Barème complet','PMSS 2026 : 4 005 €/mois — PASS : 48 060 €/an — Arrêté du 22 déc. 2025')
+  + SEC('cotisations','📊','Cotisations sociales 2027 — Barème complet','PMSS 2027 : 4 075 €/mois — PASS : 48 900 €/an — Arrêté du 18 nov. 2026')
 
-  + '<p style="font-size:13.5px;color:var(--text);line-height:1.75;margin-bottom:1rem">Les cotisations sociales sont partagées entre le salarié (prélevées sur le brut) et l\'employeur (versées en sus du brut). En 2026, les cotisations salariales représentent environ <strong>20 à 23 %</strong> du brut, les cotisations patronales environ <strong>40 à 45 %</strong> du brut (hors RGDU).</p>'
+  + '<p style="font-size:13.5px;color:var(--text);line-height:1.75;margin-bottom:1rem">Les cotisations sociales sont partagées entre le salarié (prélevées sur le brut) et l\'employeur (versées en sus du brut). Les cotisations salariales représentent environ <strong>20 à 23 %</strong> du brut, les cotisations patronales environ <strong>40 à 45 %</strong> du brut (hors RGDU).</p>'
 
-  + '<div style="background:#e3f2fd;border:1px solid #90caf9;border-radius:6px;padding:.7rem 1rem;font-size:13px;color:#0d47a1;margin-bottom:1rem;line-height:1.65">📌 <strong>PMSS 2026 = 4 005 €/mois (PASS = 48 060 €/an)</strong>. Ce plafond délimite la Tranche 1 (0 → 4 005 €) de la Tranche 2 (4 005 € → 32 040 €). Les cotisations plafonnées ne s\'appliquent que sur la fraction de salaire ≤ PMSS.</div>'
+  + '<div style="background:#e3f2fd;border:1px solid #90caf9;border-radius:6px;padding:.7rem 1rem;font-size:13px;color:#0d47a1;margin-bottom:1rem;line-height:1.65">📌 <strong>PMSS 2027 = 4 075 €/mois (PASS = 48 900 €/an)</strong>. Ce plafond délimite la Tranche 1 (0 → 4 075 €) de la Tranche 2 (4 075 € → 32 600 €). Les cotisations plafonnées ne s\'appliquent que sur la fraction de salaire ≤ PMSS.</div>'
 
-  + '<h3 style="font-family:\'Playfair Display\',serif;font-size:14px;font-weight:700;color:var(--navy);margin:.8rem 0 .6rem">Cotisations salariales — Non-cadre (taux 2026)</h3>'
+  + '<h3 style="font-family:\'Playfair Display\',serif;font-size:14px;font-weight:700;color:var(--navy);margin:.8rem 0 .6rem">Cotisations salariales — Non-cadre (taux 2026, reconduits au 1er janvier 2027)</h3>'
   + '<div style="overflow-x:auto;border:1px solid var(--border);border-radius:6px;margin-bottom:1.2rem"><table style="width:100%;border-collapse:collapse;font-size:13px;min-width:580px">'
   + TH(['Cotisation','Assiette','Taux salarié','Remarques'])
   + '<tbody>'
   + TR(['CSG déductible','98,25 % du brut','5,10 %','Déductible du revenu imposable'], false)
   + TR(['CSG non déductible + CRDS','98,25 % du brut','2,90 %','Non déductible — 2,40 % CSG + 0,50 % CRDS'], true)
   + TR(['Assurance maladie','Totalité du brut','0 %','Pas de cotisation salariale maladie au régime général (1,30 % en Alsace-Moselle)'], false)
-  + TR(['Vieillesse plafonnée','≤ PMSS (4 005 €)','6,90 %','Retraite de base Sécurité sociale'], true)
+  + TR(['Vieillesse plafonnée','≤ PMSS (4 075 €)','6,90 %','Retraite de base Sécurité sociale'], true)
   + TR(['Vieillesse déplafonnée','Totalité du brut','0,40 %','S\'ajoute à la cotisation plafonnée'], false)
   + TR(['Retraite complémentaire T1 (AGIRC-ARRCO)','≤ PMSS','3,15 % (taux d\'appel 127 %)','Tranche 1 — régime unique depuis 2019'], true)
   + TR(['CEG T1 (contribution d\'équilibre)','≤ PMSS','0,86 %','Financement des mesures d\'équilibre AGIRC-ARRCO'], false)
@@ -13916,7 +14032,7 @@ function buildSocial() {
   + TR(['CET (contribution d\'équilibre technique)','Totalité du brut','0,14 %','Uniquement si brut > PMSS'], true)
   + '</tbody></table></div>'
 
-  + '<h3 style="font-family:\'Playfair Display\',serif;font-size:14px;font-weight:700;color:var(--navy);margin:.8rem 0 .6rem">Cotisations patronales — Non-cadre (taux 2026)</h3>'
+  + '<h3 style="font-family:\'Playfair Display\',serif;font-size:14px;font-weight:700;color:var(--navy);margin:.8rem 0 .6rem">Cotisations patronales — Non-cadre (taux 2026, reconduits au 1er janvier 2027)</h3>'
   + '<div style="overflow-x:auto;border:1px solid var(--border);border-radius:6px;margin-bottom:1.2rem"><table style="width:100%;border-collapse:collapse;font-size:13px;min-width:580px">'
   + TH(['Cotisation','Assiette','Taux patronal','Remarques'])
   + '<tbody>'
@@ -13928,11 +14044,11 @@ function buildSocial() {
   + TR(['Retraite complémentaire T1','≤ PMSS','4,72 %','AGIRC-ARRCO taux d\'appel 127 %'], true)
   + TR(['CEG T1','≤ PMSS','1,29 %',''], false)
   + TR(['Assurance chômage','≤ 4 PMSS','4,00 %','Employeur uniquement depuis oct. 2018'], true)
-  + TR(['AGS (garantie salaires)','≤ 4 PMSS','0,25 %','Taux maintenu au 1er janvier 2026'], false)
+  + TR(['AGS (garantie salaires)','≤ 4 PMSS','0,25 %','Taux maintenu au 1er janvier 2027'], false)
   + TR(['Contribution au dialogue social','Totalité du brut','0,016 %',''], true)
   + '</tbody></table></div>'
 
-  + CARD(BLUE,'💡','Réduction générale dégressive unique (RGDU) — Nouveauté 2026','Depuis le 1er janvier 2026, la RGDU remplace l\'ancienne réduction Fillon et les allègements patronaux fragmentés. Elle fusionne en un seul mécanisme les réductions sur les cotisations de Sécurité sociale, chômage et retraite complémentaire. Le coefficient maximal (T) est désormais calculé sur une formule unifiée. La réduction est maximale au niveau du SMIC et s\'annule progressivement à 3 SMIC (contre 1,6 SMIC auparavant pour certains allègements). Au niveau du SMIC, l\'économie pour l\'employeur peut atteindre 300 à 400 €/mois selon le secteur.')
+  + CARD(BLUE,'💡','Réduction générale dégressive unique (RGDU)','Depuis le 1er janvier 2026, la RGDU remplace l\'ancienne réduction Fillon et les allègements patronaux fragmentés. Elle fusionne en un seul mécanisme les réductions sur les cotisations de Sécurité sociale, chômage et retraite complémentaire. Le coefficient maximal (T) est désormais calculé sur une formule unifiée. La réduction est maximale au niveau du SMIC et s\'annule progressivement à 3 SMIC (contre 1,6 SMIC auparavant pour certains allègements).<br><strong>Depuis le 1er janvier 2027 (LFSS 2027) :</strong> les sommes versées au titre de l\'épargne salariale et du partage de la valeur entrent dans le calcul de la réduction. Les paramètres 2027 (SMIC de référence notamment) sont à vérifier sur urssaf.fr avant tout paramétrage de paie.')
 
   /* ══ BULLETIN ══ */
   + SEC('bulletin','🧾','Bulletin de paie — Structure obligatoire','Code du travail art. R3243-1 à R3243-9 — Mentions légales et dématérialisation')
@@ -14025,7 +14141,7 @@ function buildSocial() {
   + '<div><strong style="font-size:11px;text-transform:uppercase;color:var(--muted);letter-spacing:.05em">Procédure</strong><br>1+ entretien(s) de négociation.<br>Signature de la convention CERFA 14598.<br>Délai de rétractation : 15 jours calendaires.<br>Homologation par la DREETS : 15 jours ouvrables à compter de réception (silence vaut accord).</div>'
   + '<div><strong style="font-size:11px;text-transform:uppercase;color:var(--muted);letter-spacing:.05em">Indemnité spécifique de RC</strong><br>Plancher = indemnité légale de licenciement (¼ de mois × années < 10 ans, ⅓ au-delà). Régime social : exonérations de cotisations sociales dans la limite de 2 PASS (96 120 € en 2026) ou 1 PASS si départ à la retraite possible. IR : exonération dans les mêmes limites.</div>'
   + '<div><strong style="font-size:11px;text-transform:uppercase;color:var(--muted);letter-spacing:.05em">Avantages</strong><br>Accord amiable : pas de risque prud\'homal sur le motif. Salarié ouvre droit à l\'ARE (chômage). Employeur maîtrise le calendrier et le coût. Forme souple et sécurisée pour les deux parties.</div>'
-  + '<div><strong style="font-size:11px;text-transform:uppercase;color:var(--muted);letter-spacing:.05em">Contribution patronale (forfait social)</strong><br>Depuis le 1er septembre 2023 : contribution patronale de 30 % sur l\'indemnité de RC (ex 20 %) pour compenser l\'exonération de cotisations sociales. Versée à l\'URSSAF, déclarée via DSN.</div>'
+  + '<div><strong style="font-size:11px;text-transform:uppercase;color:var(--muted);letter-spacing:.05em">Contribution patronale et plafond d\'exonération</strong><br><strong>40 %</strong> depuis le 1er janvier 2026 (LFSS 2026 ; 30 % auparavant) sur la part de l\'indemnité exonérée de cotisations. Versée à l\'URSSAF, déclarée via DSN.<br><strong>Nouveau en 2027 :</strong> l\'exonération sociale des indemnités est limitée à 1 PASS (48 900 €) pour les ruptures prenant effet à compter du 1er janvier 2027 ; l\'exonération d\'impôt est elle aussi plafonnée à 1 PASS, dès les indemnités perçues en 2026 (LF 2027).</div>'
   + '</div></div>'
   + '</div>'
 
@@ -14130,13 +14246,14 @@ function buildFiscal() {
   + TBL_ROW(['2,1 %','Taux super-réduit','Médicaments remboursables, presse écrite (publication inscrite à la CPPAP), certains spectacles'])
   + '</tbody></table></div>'
 
-  + '<h3 style="font-family:\'Playfair Display\',serif;font-size:14px;font-weight:700;color:var(--navy);margin:.8rem 0 .6rem">Régimes de TVA — Seuils 2026</h3>'
+  + '<h3 style="font-family:\'Playfair Display\',serif;font-size:14px;font-weight:700;color:var(--navy);margin:.8rem 0 .6rem">Régimes de TVA — Seuils 2027</h3>'
   + '<div style="overflow-x:auto;border:1px solid var(--border);border-radius:6px;margin-bottom:1.2rem"><table style="width:100%;border-collapse:collapse;font-size:13px;min-width:600px">'
   + TBL_HEAD(['Régime','Seuil CA HT (vente)','Seuil CA HT (services)','Obligations'])
   + '<tbody>'
   + TBL_ROW(['Franchise en base (art. 293 B CGI)','< 85 000 €','< 37 500 €','Pas de TVA collectée, pas de TVA déductible — mention obligatoire sur factures'], true)
-  + TBL_ROW(['Régime simplifié (RSI)','85 000 € → 945 000 €','37 500 € → 286 000 €','2 acomptes (juil. et déc.) + déclaration annuelle CA12 — régime supprimé au 1er janvier 2027 (art. 38, LF 2025)'])
-  + TBL_ROW(['Régime réel normal (RRN)','> 945 000 € ou option','> 286 000 € ou option','Déclaration mensuelle CA3 (ou trimestrielle si TVA annuelle < 4 000 €)'], true)
+  + TBL_ROW(['Réel normal — trimestriel','CA HT ≤ 1 000 000 €','CA HT ≤ 1 000 000 €','Déclaration CA3 chaque trimestre (option mensuelle possible)'])
+  + TBL_ROW(['Réel normal — mensuel','CA HT > 1 000 000 €','CA HT > 1 000 000 €','Déclaration CA3 chaque mois'], true)
+  + TBL_ROW(['Régime simplifié (RSI)','Supprimé','Supprimé','Supprimé au 1er janvier 2027 (art. 38, LF 2025), sauf exploitants agricoles — bascule automatique au réel normal'])
   + '</tbody></table></div>'
   + '<div style="background:#fff3e0;border:1px solid #ffcc80;border-radius:6px;padding:.8rem 1.1rem;font-size:13px;color:#7c4a00;margin-bottom:1.2rem;line-height:1.65">⚠️ <strong>Attention seuils majorés :</strong> En cas de dépassement du seuil majoré — 93 500 € (vente) ou 41 250 € (services) — la TVA est due dès le jour du dépassement. En cas de dépassement du seul seuil de base, la franchise cesse au 1er janvier de l\'année suivante.</div>'
 
@@ -14145,7 +14262,7 @@ function buildFiscal() {
   + CARD('#c0392b','❌','Opérations hors champ TVA','Rémunérations salariales, subventions sans contrepartie, indemnités de rupture, dividendes. Les opérations hors champ n\'ouvrent aucun droit à déduction de TVA.')
   + '</div>'
 
-  + CARD('#1565c0','📅','Calendrier déclaratif clé','<strong>RSI :</strong> Acompte de juillet (55 % de la TVA N-1) + acompte de décembre (40 %) + déclaration annuelle CA12 avant fin avril N+1.<br><strong>RRN mensuel :</strong> Dépôt de la CA3 au plus tard le 19 ou 24 du mois suivant (selon paiement SEPA). <strong>Remboursement TVA déductible :</strong> demande via formulaire 3519 (crédit ≥ 760 € pour les demandes mensuelles ou trimestrielles, ≥ 150 € pour la demande annuelle).')
+  + CARD('#1565c0','📅','Calendrier déclaratif clé','<strong>Ex-RSI :</strong> dernière CA12 (exercice clos le 31/12/2026) à déposer au plus tard le 4 mai 2027 ; plus d\'acomptes en juillet et décembre 2027. Première CA3 trimestrielle en avril 2027.<br><strong>Réel normal :</strong> Dépôt de la CA3 au plus tard le 19 ou 24 du mois suivant (selon paiement SEPA). <strong>Remboursement TVA déductible :</strong> demande via formulaire 3519 (crédit ≥ 760 € pour les demandes mensuelles ou trimestrielles, ≥ 150 € pour la demande annuelle).')
 
   /* ══ IS ══ */
   + SECTION_HEADER('is','🏢','IS — Impôt sur les sociétés','CGI art. 205 et s. — Taux 25 % (droit commun 2022)')
@@ -14179,7 +14296,7 @@ function buildFiscal() {
   + CARD('#2a7d4e','💡','Régime mère-fille (art. 145 CGI)','Dividendes reçus de filiales (participation ≥ 5 % et durée de détention ≥ 2 ans) exonérés à 95 %. Quote-part de frais et charges de 5 % imposable. Économie significative dans les groupes : évite la double imposition économique sur les distributions intragroupe.')
 
   /* ══ IR ══ */
-  + SECTION_HEADER('ir','👤','IR — Impôt sur le revenu (BIC / BNC / BA)','CGI art. 34, 92 et s. — Barème progressif 2026')
+  + SECTION_HEADER('ir','👤','IR — Impôt sur le revenu (BIC / BNC / BA)','CGI art. 34, 92 et s. — Barème progressif 2027')
 
   + '<p style="font-size:13.5px;color:var(--text);line-height:1.75;margin-bottom:1.2rem">Les entreprises individuelles et certaines sociétés de personnes (SNC, EURL sans option IS) relèvent de l\'IR. Le bénéfice est imposé entre les mains de l\'exploitant ou des associés selon leur quote-part. Trois catégories de revenus professionnels existent : BIC, BNC et BA.</p>'
 
@@ -14191,17 +14308,17 @@ function buildFiscal() {
   + TBL_ROW(['BA — Bénéfices Agricoles','Exploitation agricole (cultures, élevage, sylviculture, viticulture…)','Micro-BA (moyenne triennale des recettes < 129 200 €) ou Réel simplifié ou Réel normal.'], true)
   + '</tbody></table></div>'
 
-  + '<h3 style="font-family:\'Playfair Display\',serif;font-size:14px;font-weight:700;color:var(--navy);margin:.8rem 0 .6rem">Barème IR 2026 (revenus 2025)</h3>'
+  + '<h3 style="font-family:\'Playfair Display\',serif;font-size:14px;font-weight:700;color:var(--navy);margin:.8rem 0 .6rem">Barème IR 2027 (revenus 2026) — tranches revalorisées de 2,2 %</h3>'
   + '<div style="overflow-x:auto;border:1px solid var(--border);border-radius:6px;margin-bottom:1.2rem"><table style="width:100%;border-collapse:collapse;font-size:13px;min-width:420px">'
-  + TBL_HEAD(['Tranche de revenu net imposable (par part)','Taux marginal'])
+  + TBL_HEAD(['Tranche de revenu net imposable (par part)','Taux marginal','Pour mémoire : revenus 2025'])
   + '<tbody>'
-  + TBL_ROW(['Jusqu\'à 11 600 €','0 %'], true)
-  + TBL_ROW(['De 11 600 € à 29 579 €','11 %'])
-  + TBL_ROW(['De 29 579 € à 84 577 €','30 %'], true)
-  + TBL_ROW(['De 84 577 € à 181 917 €','41 %'])
-  + TBL_ROW(['Au-delà de 181 917 €','45 %'], true)
+  + TBL_ROW(['Jusqu\'à 11 855 €','0 %','Jusqu\'à 11 600 €'], true)
+  + TBL_ROW(['De 11 855 € à 30 230 €','11 %','De 11 600 € à 29 579 €'])
+  + TBL_ROW(['De 30 230 € à 86 438 €','30 %','De 29 579 € à 84 577 €'], true)
+  + TBL_ROW(['De 86 438 € à 185 919 €','41 %','De 84 577 € à 181 917 €'])
+  + TBL_ROW(['Au-delà de 185 919 €','45 %','Au-delà de 181 917 €'], true)
   + '</tbody></table></div>'
-  + '<div style="font-size:12px;color:var(--muted);margin-bottom:1.2rem">Source : Article 197 du CGI — Barème indexé sur l\'inflation (indice des prix à la consommation). La contribution exceptionnelle sur les hauts revenus (CEHR) s\'ajoute au-delà de 250 000 € (célibataires) ou 500 000 € (couples) : taux 3 % à 4 %.</div>'
+  + '<div style="font-size:12px;color:var(--muted);margin-bottom:1.2rem">Source : Article 197 du CGI, loi n° 2026-1330 du 30 décembre 2026 de finances pour 2027 (JO du 31 décembre 2026). Plafond du quotient familial : 1 847 € par demi-part. Barème indexé sur l\'inflation (indice des prix à la consommation). La contribution exceptionnelle sur les hauts revenus (CEHR) s\'ajoute au-delà de 250 000 € (célibataires) ou 500 000 € (couples) : taux 3 % à 4 %.</div>'
 
   + CARD('#e65100','💡','Micro-fiscal : abattements forfaitaires','Micro-BIC vente : abattement de 71 % sur le CA. Micro-BIC services : abattement de 50 %. Micro-BNC : abattement de 34 %. Ces abattements représentent forfaitairement les charges professionnelles — aucune charge réelle n\'est déductible. Avantage : simplicité. Limite : non-adapté si les charges réelles sont élevées.')
 
@@ -14213,7 +14330,7 @@ function buildFiscal() {
   + '<h3 style="font-family:\'Playfair Display\',serif;font-size:14px;font-weight:700;color:var(--navy);margin:.8rem 0 .6rem">Composition de la liasse IS (régime réel normal)</h3>'
   + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:1.2rem">'
   + CARD('#0d1f3c','📄','Formulaires de base','<strong>2065</strong> : formulaire principal IS (identification, calcul IS, acomptes).<br><strong>2050</strong> : Bilan actif.<br><strong>2051</strong> : Bilan passif.<br><strong>2052</strong> : Compte de résultat (charges).<br><strong>2053</strong> : Compte de résultat (produits).<br><strong>2054</strong> : Tableau des immobilisations.<br><strong>2055</strong> : Amortissements.')
-  + CARD('#2a6044','📊','Formulaires annexes','<strong>2056</strong> : Provisions.<br><strong>2057</strong> : Tableau des filiales et participations.<br><strong>2058 A</strong> : Passage du résultat comptable au résultat fiscal.<br><strong>2058 B</strong> : Déficits reportables.<br><strong>2058 C</strong> : Tableau d\'affectation du résultat.<br><strong>2059 A à F</strong> : Plus-values / moins-values.')
+  + CARD('#2a6044','📊','Formulaires annexes','<strong>2056</strong> : Provisions.<br><strong>2057</strong> : État des échéances des créances et des dettes.<br><strong>2058 A</strong> : Passage du résultat comptable au résultat fiscal.<br><strong>2058 B</strong> : Déficits reportables.<br><strong>2058 C</strong> : Tableau d\'affectation du résultat.<br><strong>2059 A à D</strong> : Plus-values / moins-values.<br><strong>2059 E</strong> : Valeur ajoutée.<br><strong>2059 F et G</strong> : Composition du capital ; filiales et participations.')
   + '</div>'
 
   + '<h3 style="font-family:\'Playfair Display\',serif;font-size:14px;font-weight:700;color:var(--navy);margin:.8rem 0 .6rem">Délais de dépôt selon la date de clôture</h3>'
@@ -14247,10 +14364,10 @@ function buildFiscal() {
   + TBL_ROW(['2030','0 % — Suppression totale','LFI 2025'], true)
   + '</tbody></table></div>'
 
-  + '<h3 style="font-family:\'Playfair Display\',serif;font-size:14px;font-weight:700;color:var(--navy);margin:.8rem 0 .6rem">Méthode de calcul — Barème progressif 2026</h3>'
+  + '<h3 style="font-family:\'Playfair Display\',serif;font-size:14px;font-weight:700;color:var(--navy);margin:.8rem 0 .6rem">Méthode de calcul — Barème progressif 2026 et 2027</h3>'
   + '<p style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:.8rem">Le taux effectif d\'imposition est <strong>progressif</strong> et dépend du chiffre d\'affaires HT. Il s\'applique à la <strong>valeur ajoutée</strong> produite par l\'entreprise (produits imposables − charges déductibles), plafonnée à 80 % du CA HT pour les entreprises dont le CA est inférieur à 7,6 M€.</p>'
   + '<div style="overflow-x:auto;border:1px solid var(--border);border-radius:6px;margin-bottom:1rem"><table style="width:100%;border-collapse:collapse;font-size:13px;min-width:560px">'
-  + TBL_HEAD(['Tranche de CA HT','Taux effectif 2026','Formule de calcul du taux'])
+  + TBL_HEAD(['Tranche de CA HT','Taux effectif 2026-2027','Formule de calcul du taux'])
   + '<tbody>'
   + TBL_ROW(['< 500 000 €','0 %','Non redevable'], false)
   + TBL_ROW(['500 000 € à 3 000 000 €','0 % → 0,094 %','0,094 % × (CA − 500 000) / 2 500 000'], true)
@@ -14284,7 +14401,7 @@ function buildFiscal() {
   + '<div style="width:32px;height:32px;border-radius:6px;background:#0d47a1;display:flex;align-items:center;justify-content:center;font-size:16px">🔬</div>'
   + '<div><strong style="font-size:14px;color:var(--navy)">CIR — Crédit d\'Impôt Recherche (art. 244 quater B CGI)</strong></div></div>'
   + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem;font-size:13px;color:var(--text)">'
-  + '<div><strong style="color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em">Taux</strong><br>30 % des dépenses R&D jusqu\'à 100 M€, 5 % au-delà (ou 50 % si 1ère/2e demande jeune entreprise).</div>'
+  + '<div><strong style="color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em">Taux</strong><br>30 % des dépenses R&D jusqu\'à 100 M€, 5 % au-delà.</div>'
   + '<div><strong style="color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em">Dépenses éligibles</strong><br>Salaires chercheurs et techniciens, dotations aux amortissements, frais de fonctionnement (40 % des salaires depuis le 15 fév. 2025), sous-traitance agréée. Frais de brevets et veille technologique exclus depuis la LF 2025.</div>'
   + '<div><strong style="color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em">Remboursement immédiat</strong><br>Possible pour PME, jeunes entreprises innovantes (JEI), et entreprises en difficulté sans attendre l\'imputation sur l\'IS.</div>'
   + '<div><strong style="color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em">Déclaration</strong><br>Formulaire 2069-A joint à la liasse. Possible de demander une validation préalable au MESRI (rescrit CIR).</div>'
@@ -14315,7 +14432,7 @@ function buildFiscal() {
   + '<a href="https://www.impots.gouv.fr/professionnel" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--navy);font-weight:600;border:1px solid var(--navy-light);border-radius:3px;padding:5px 12px;text-decoration:none;background:var(--white)">↗ Espace professionnel — impots.gouv.fr</a>'
   + '<a href="https://www.compta-online.com/dossiers/fiscal" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--navy);font-weight:600;border:1px solid var(--navy-light);border-radius:3px;padding:5px 12px;text-decoration:none;background:var(--white)">↗ Compta-Online — Dossiers fiscaux</a>'
   + '</div>'
-  + '<p style="font-size:12px;color:var(--muted);margin-top:.8rem;line-height:1.55">Les chiffres (seuils, taux, barèmes) sont mis à jour pour 2026 sur la base des lois de finances publiées. Consultez le BOFiP ou un professionnel pour vérifier les évolutions en cours d\'année.</p>'
+  + '<p style="font-size:12px;color:var(--muted);margin-top:.8rem;line-height:1.55">Les chiffres (seuils, taux, barèmes) sont mis à jour pour 2027 sur la base des lois de finances publiées. Consultez le BOFiP ou un professionnel pour vérifier les évolutions en cours d\'année.</p>'
   + '</div>'
 
   /* ── LIENS VERS RESSOURCES CONNEXES ── */
@@ -14363,9 +14480,8 @@ function calcCompute() {
   var results = [];
 
   // — CAC obligatoire —
-  if (forme === 'sa') {
-    results.push({v:'oui', label:'Commissaire aux comptes obligatoire', detail:'Les SA sont soumises à l\'obligation de désigner un commissaire aux comptes de plein droit, sans condition de seuil (art. L. 225-218 C. com.).'});
-  } else if (forme === 'association') {
+  // SA non cotées : mêmes seuils que les autres sociétés depuis la loi PACTE (2019)
+  if (forme === 'association') {
     var subvOk = ca !== null && ca >= 153000;
     results.push({v: subvOk ? 'oui' : 'non', label:'Commissaire aux comptes (association)', detail: subvOk ? 'Les associations recevant au moins 153\u202f000\u202f€ de subventions publiques annuelles doivent nommer un CAC (décret n°85-295 du 1er mars 1985).' : 'En dessous de 153\u202f000\u202f€ de subventions publiques annuelles, la nomination d\'un CAC n\'est pas obligatoire.'});
   } else {
@@ -14380,7 +14496,7 @@ function calcCompute() {
     var detail = total < 2
       ? 'Renseignez au moins 2 des 3 critères (CA, bilan, salariés) pour une évaluation complète selon la règle des 2 critères sur 3.'
       : needsCac
-        ? 'L\'entité dépasse au moins 2 des 3 seuils légaux pendant deux exercices consécutifs : la nomination d\'un commissaire aux comptes est <strong>obligatoire</strong> (art. L. 223-35 ou L. 227-9-1 C. com.).'
+        ? 'L\'entité dépasse au moins 2 des 3 seuils légaux pendant deux exercices consécutifs : la nomination d\'un commissaire aux comptes est <strong>obligatoire</strong> (art. L. 225-218, L. 223-35 ou L. 227-9-1 C. com.).'
         : 'L\'entité ne dépasse pas 2 des 3 seuils légaux. Aucun audit légal obligatoire, sauf demande volontaire, clause statutaire ou demande d\'un tiers habilité.';
     results.push({v:verdict, label:'Commissaire aux comptes obligatoire', detail:detail, criteres: total >= 2 ? criteres : null});
   }
